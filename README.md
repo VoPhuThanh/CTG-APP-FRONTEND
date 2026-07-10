@@ -1,40 +1,36 @@
-# Votes Backend
-## Project setup
+This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+## Getting Started
+
+First, run the development server:
 
 ```bash
-$ npm install
+npm run dev
+# or
+yarn dev
+# or
+pnpm dev
+# or
+bun dev
 ```
 
-## Compile and run the project
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-```bash
-# development
-$ npm run start
+You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-# watch mode
-$ npm run start:dev
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-# production mode
-$ npm run start:prod
-```
+## Learn More
 
-## Run tests
+To learn more about Next.js, take a look at the following resources:
 
-```bash
-# unit tests
-$ npm run test
+- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
+- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
 
-# e2e tests
-$ npm run test:e2e
+You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-# test coverage
-$ npm run test:cov
-```
+## Deploy on Vercel
 
-## Deployment
+The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-
-```bash
-$ npm install -g mau
-$ mau deploy
-```
+Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
