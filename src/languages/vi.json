@@ -166,7 +166,9 @@
       "openingHours": "Giờ hoạt động",
       "phone": "Liên hệ",
       "viewSchedule": "Xem lịch học",
-      "viewMemberships": "Xem chính sách giá"
+      "viewMemberships": "Xem chính sách giá",
+      "openGalleryImage": "Mở hình ảnh câu lạc bộ",
+      "closeGallery": "Đóng thư viện ảnh"
     }
   },
   "schedulePage": {

@@ -166,7 +166,9 @@
       "openingHours": "Opening hours",
       "phone": "Contact",
       "viewSchedule": "View class schedule",
-      "viewMemberships": "View membership pricing"
+      "viewMemberships": "View membership pricing",
+      "openGalleryImage": "Open club image",
+      "closeGallery": "Close image gallery"
     }
   },
   "schedulePage": {
