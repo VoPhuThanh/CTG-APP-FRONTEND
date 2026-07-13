@@ -1,0 +1,178 @@
+{
+  "site": {
+    "name": "CITIGYM"
+  },
+  "nav": {
+    "clubs": "Clubs",
+    "services": "Services",
+    "memberships": "Memberships",
+    "posts": "News"
+  },
+  "language": {
+    "current": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "home": {
+    "services": {
+      "title": "OUR SERVICES",
+      "subtitle": "Training at CITIGYM helps you reach your fitness and wellness goals.",
+      "seeMore": "See more"
+    },
+    "posts": {
+      "title": "MEMBER STORIES",
+      "subtitle": "CITIGYM is committed to helping you love your body more, one consistent day at a time.",
+      "readMore": "See more"
+    },
+    "bmi": {
+      "title": "BMI CALCULATOR (BODY MASS INDEX)",
+      "intro": "Measure your BMI at CITIGYM to assess whether your current weight is within a healthy range.",
+      "description": "CITIGYM helps members monitor BMI before and throughout their training journey. Leave your information so our team can provide advice appropriate for your health and fitness goals.",
+      "imageAlt": "Fitness model illustrating the BMI form",
+      "fields": {
+        "height": "Height / cm",
+        "weight": "Weight / kg",
+        "age": "Age",
+        "gender": "Gender",
+        "fullName": "Full name",
+        "phoneNumber": "Phone number"
+      },
+      "genders": {
+        "male": "Male",
+        "female": "Female",
+        "other": "Other",
+        "preferNotToSay": "Prefer not to say"
+      },
+      "consent": {
+        "before": "I have read and agree to the",
+        "link": "Privacy Policy",
+        "after": "and consent to sharing this information for consultation."
+      },
+      "submit": "GET RESULT",
+      "submitting": "SUBMITTING",
+      "submitError": "Your information could not be submitted. Please review the form and try again.",
+      "validation": {
+        "height": "Height must be an integer between 50 and 300 cm.",
+        "weight": "Weight must be a valid number greater than 0.",
+        "age": "Age must be an integer between 1 and 120.",
+        "gender": "Please select a gender.",
+        "fullName": "Please enter your full name.",
+        "fullNameLength": "Full name cannot exceed 150 characters.",
+        "phoneNumber": "Please enter your phone number.",
+        "phoneNumberLength": "Phone number cannot exceed 30 characters.",
+        "consent": "You must accept the privacy policy before submitting."
+      },
+      "categories": {
+        "underweight": "Underweight",
+        "normal": "Normal weight",
+        "overweight": "Overweight",
+        "obese": "Obese"
+      },
+      "success": {
+        "title": "SUBMISSION SUCCESSFUL",
+        "description": "Your information has been saved. The CITIGYM team will contact you shortly.",
+        "bmiLabel": "Your BMI",
+        "redirect": "Returning to the homepage in {seconds} seconds.",
+        "backHome": "BACK TO HOME"
+      },
+      "promotionConsent": "I agree to receive promotional news, offers, and updates from CITIGYM."
+    }
+  },
+  "services": {
+    "pageTitle": "Services",
+    "pageDescription": "The full services page will be built in the next step.",
+    "detailTitle": "Service detail",
+    "detailDescription": "The service detail page will be built in the next step."
+  },
+  "privacyPolicy": {
+    "title": "PRIVACY POLICY",
+    "intro": "CITIGYM respects your privacy and is committed to protecting the personal information you provide.",
+    "body": "Information submitted through website forms is used only to calculate health measurements, provide consultations, and deliver related services. CITIGYM does not share personal information with third parties beyond what is necessary to operate these services.",
+    "contact": "You may request that your personal information be updated or deleted by contacting CITIGYM directly.",
+    "backHome": "BACK TO HOME"
+  },
+  "footer": {
+    "brand": "CITIGYM",
+    "menuTitle": "MENU",
+    "socialTitle": "SOCIAL MEDIA",
+    "contact": {
+      "phone": "1900 633 638",
+      "address": "52 Thanh Thai Street, Hoa Hung Ward, Ho Chi Minh City",
+      "openingHours": "Monday - Friday: 6:00 AM to 11:00 PM and Saturday - Sunday: 8:00 AM to 10:00 PM",
+      "lifestyleHours": "CITIGYM LIFESTYLE CENTER: Monday - Friday: 9:00 AM to 6:00 PM and Saturday - Sunday: 9:00 AM to 8:00 PM"
+    },
+    "menu": {
+      "paymentMethods": "Payment methods",
+      "services": "Services",
+      "memberships": "Membership pricing",
+      "privacyPolicy": "Privacy policy",
+      "posts": "News",
+      "contact": "Contact",
+      "clubs": "Clubs",
+      "contractTemplate": "CITIGYM contract template"
+    },
+    "certificationAlt": "CITIGYM business certification",
+    "copyright": "Copyright {year} © CITIGYM. All Rights Reserved"
+  },
+  "paymentMethodsPage": {
+    "title": "PAYMENT METHODS",
+    "intro": "CITIGYM supports several payment methods for different membership plans.",
+    "details": "Details about direct payment, bank transfer, and other available options will be published here.",
+    "backHome": "BACK TO HOME"
+  },
+  "contactPage": {
+    "title": "CONTACT",
+    "intro": "Contact CITIGYM through the 1900 633 638 hotline or visit your nearest club.",
+    "details": "The CITIGYM team will respond to consultation, service, and member-support requests as soon as possible.",
+    "backHome": "BACK TO HOME"
+  },
+  "membershipContractPage": {
+    "title": "CITIGYM CONTRACT TEMPLATE",
+    "intro": "This page provides general information about the CITIGYM membership contract template.",
+    "details": "The official agreement may vary depending on the membership plan, club, and registration period.",
+    "backHome": "BACK TO HOME"
+  },
+  "clubs": {
+    "banner": {
+      "title": "CLUBS",
+      "imageAlt": "Training space at a CITIGYM club"
+    },
+    "gallery": {
+      "title": "TRAIN AT A CLUB NEAR YOU",
+      "description": "CITIGYM fitness and yoga clubs are available across Ho Chi Minh City.\nChoose the nearest club for convenient training and shorter travel time.",
+      "districtPlaceholder": "Pick a district near you",
+      "allDistricts": "All",
+      "empty": "No clubs were found in this area."
+    },
+    "registration": {
+      "title": "REGISTER FOR A CLUB TOUR",
+      "fullNamePlaceholder": "Full name",
+      "phonePlaceholder": "Phone number",
+      "clubPlaceholder": "Club you would like to visit",
+      "callTimePlaceholder": "When can we call you?",
+      "privacyConsentBefore": "I have read and agree to the",
+      "privacyPolicyLabel": "Privacy Policy",
+      "privacyConsentAfter": "and consent to sharing this information to receive a trial offer.",
+      "promotionConsentLabel": "I agree to receive information about new offers and free training materials through Email/SMS/ZNS.",
+      "submit": "REGISTER NOW",
+      "submitting": "SUBMITTING...",
+      "success": "Registration successful. We will contact you soon.",
+      "error": "Registration could not be submitted. Please try again."
+    },
+    "detail": {
+      "breadcrumbClubs": "Clubs",
+      "bannerAlt": "{clubName} club",
+      "address": "Location",
+      "openingHours": "Opening hours",
+      "phone": "Contact",
+      "viewSchedule": "View class schedule",
+      "viewMemberships": "View membership pricing"
+    }
+  },
+  "schedulePage": {
+    "title": "CLASS SCHEDULE",
+    "intro": "Class schedules for CITIGYM clubs will be published here.",
+    "details": "Please contact your nearest club for the latest class schedule.",
+    "backHome": "BACK TO HOME"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "site": {
+    "name": "CITIGYM"
+  },
+  "nav": {
+    "clubs": "CLB",
+    "services": "Dịch vụ",
+    "memberships": "Chính sách giá",
+    "posts": "Tin tức"
+  },
+  "language": {
+    "current": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English"
+  },
+  "home": {
+    "services": {
+      "title": "CÁC DỊCH VỤ CỦA CHÚNG TÔI",
+      "subtitle": "Luyện tập tại CITIGYM sẽ giúp bạn đạt được mục tiêu sức khỏe và hình thể.",
+      "seeMore": "Xem thêm"
+    },
+    "posts": {
+      "title": "CÂU CHUYỆN HỘI VIÊN",
+      "subtitle": "CITIGYM dùng toàn bộ nỗ lực để giúp bạn yêu cơ thể mình hơn, đều đặn mỗi ngày.",
+      "readMore": "Xem thêm"
+    },
+    "bmi": {
+      "title": "TÍNH BMI (CHỈ SỐ KHỐI CƠ THỂ)",
+      "intro": "Đo chỉ số BMI tại CITIGYM để đánh giá mức độ béo, gầy hay cân nặng lý tưởng của bạn.",
+      "description": "CITIGYM hỗ trợ hội viên đo chỉ số BMI trước và trong quá trình tập luyện để theo dõi kết quả. Hãy để lại thông tin để CITIGYM có thể giúp bạn phân tích sức khỏe và đưa ra những tư vấn phù hợp với thể trạng của bạn.",
+      "imageAlt": "Người mẫu thể thao minh họa cho biểu mẫu BMI",
+      "fields": {
+        "height": "Chiều cao / cm",
+        "weight": "Cân nặng / kg",
+        "age": "Tuổi",
+        "gender": "Giới tính",
+        "fullName": "Họ và tên",
+        "phoneNumber": "Số điện thoại"
+      },
+      "genders": {
+        "male": "Nam",
+        "female": "Nữ",
+        "other": "Khác",
+        "preferNotToSay": "Không muốn cung cấp"
+      },
+      "consent": {
+        "before": "Tôi đã đọc và đồng ý với",
+        "link": "Chính sách bảo mật",
+        "after": "và đồng ý chia sẻ thông tin này để nhận tư vấn tập trải nghiệm."
+      },
+      "submit": "NHẬN KẾT QUẢ",
+      "submitting": "ĐANG GỬI",
+      "submitError": "Không thể gửi thông tin lúc này. Vui lòng kiểm tra lại và thử lần nữa.",
+      "validation": {
+        "height": "Chiều cao phải là số nguyên từ 50 đến 300 cm.",
+        "weight": "Cân nặng phải là một số hợp lệ lớn hơn 0.",
+        "age": "Tuổi phải là số nguyên từ 1 đến 120.",
+        "gender": "Vui lòng chọn giới tính.",
+        "fullName": "Vui lòng nhập họ và tên.",
+        "fullNameLength": "Họ và tên không được vượt quá 150 ký tự.",
+        "phoneNumber": "Vui lòng nhập số điện thoại.",
+        "phoneNumberLength": "Số điện thoại không được vượt quá 30 ký tự.",
+        "consent": "Bạn phải đồng ý với chính sách bảo mật trước khi gửi."
+      },
+      "categories": {
+        "underweight": "Thiếu cân",
+        "normal": "Cân nặng bình thường",
+        "overweight": "Thừa cân",
+        "obese": "Béo phì"
+      },
+      "success": {
+        "title": "GỬI THÔNG TIN THÀNH CÔNG",
+        "description": "Thông tin của bạn đã được lưu. CITIGYM sẽ liên hệ với bạn trong thời gian sớm nhất.",
+        "bmiLabel": "Chỉ số BMI của bạn",
+        "redirect": "Tự động trở về trang chủ sau {seconds} giây.",
+        "backHome": "VỀ TRANG CHỦ"
+      },
+      "promotionConsent": "Tôi đồng ý nhận thông tin khuyến mãi, ưu đãi và cập nhật từ CITIGYM."
+    }
+  },
+  "services": {
+    "pageTitle": "Dịch vụ",
+    "pageDescription": "Danh sách dịch vụ sẽ được xây dựng ở bước tiếp theo.",
+    "detailTitle": "Chi tiết dịch vụ",
+    "detailDescription": "Trang chi tiết dịch vụ sẽ được xây dựng ở bước tiếp theo."
+  },
+  "privacyPolicy": {
+    "title": "CHÍNH SÁCH BẢO MẬT",
+    "intro": "CITIGYM tôn trọng quyền riêng tư và cam kết bảo vệ thông tin cá nhân do khách hàng cung cấp.",
+    "body": "Thông tin được gửi qua các biểu mẫu trên website chỉ được sử dụng để tính toán chỉ số sức khỏe, liên hệ tư vấn và cung cấp các dịch vụ liên quan. CITIGYM không chia sẻ thông tin cá nhân với bên thứ ba ngoài phạm vi cần thiết để vận hành dịch vụ.",
+    "contact": "Bạn có thể yêu cầu cập nhật hoặc xóa thông tin cá nhân bằng cách liên hệ trực tiếp với CITIGYM.",
+    "backHome": "VỀ TRANG CHỦ"
+  },
+  "footer": {
+    "brand": "CITIGYM",
+    "menuTitle": "MENU",
+    "socialTitle": "MẠNG XÃ HỘI",
+    "contact": {
+      "phone": "1900 633 638",
+      "address": "52 Thành Thái, Phường Hoà Hưng, Thành phố Hồ Chí Minh",
+      "openingHours": "Thứ Hai - Thứ Sáu: 6:00 đến 23:00 và Thứ Bảy - Chủ Nhật: 8:00 đến 22:00",
+      "lifestyleHours": "Thời gian hoạt động CLB CITIGYM LIFESTYLE CENTER: Thứ Hai - Thứ Sáu: 9:00 đến 18:00 và Thứ Bảy - Chủ Nhật: 9:00 đến 20:00"
+    },
+    "menu": {
+      "paymentMethods": "Phương thức thanh toán",
+      "services": "Dịch vụ",
+      "memberships": "Chính sách giá",
+      "privacyPolicy": "Chính sách bảo mật",
+      "posts": "Tin tức",
+      "contact": "Liên hệ",
+      "clubs": "Câu lạc bộ",
+      "contractTemplate": "Mẫu hợp đồng CITIGYM"
+    },
+    "certificationAlt": "Chứng nhận hoạt động của CITIGYM",
+    "copyright": "Copyright {year} © CITIGYM. All Rights Reserved"
+  },
+  "paymentMethodsPage": {
+    "title": "PHƯƠNG THỨC THANH TOÁN",
+    "intro": "CITIGYM hỗ trợ nhiều phương thức thanh toán phù hợp với từng gói hội viên.",
+    "details": "Thông tin chi tiết về thanh toán trực tiếp, chuyển khoản và các lựa chọn khác sẽ được cập nhật tại đây.",
+    "backHome": "VỀ TRANG CHỦ"
+  },
+  "contactPage": {
+    "title": "LIÊN HỆ",
+    "intro": "Bạn có thể liên hệ với CITIGYM qua tổng đài 1900 633 638 hoặc đến trực tiếp câu lạc bộ gần nhất.",
+    "details": "Đội ngũ CITIGYM sẽ phản hồi các yêu cầu tư vấn, dịch vụ và hỗ trợ hội viên trong thời gian sớm nhất.",
+    "backHome": "VỀ TRANG CHỦ"
+  },
+  "membershipContractPage": {
+    "title": "MẪU HỢP ĐỒNG CITIGYM",
+    "intro": "Trang này cung cấp thông tin tham khảo về mẫu hợp đồng hội viên CITIGYM.",
+    "details": "Nội dung hợp đồng chính thức có thể thay đổi tùy theo gói hội viên, câu lạc bộ và thời điểm đăng ký.",
+    "backHome": "VỀ TRANG CHỦ"
+  },
+  "clubs": {
+    "banner": {
+      "title": "CÂU LẠC BỘ",
+      "imageAlt": "Không gian tập luyện tại câu lạc bộ CITIGYM"
+    },
+    "gallery": {
+      "title": "TẬP LUYỆN Ở CÂU LẠC BỘ GẦN BẠN",
+      "description": "Hệ thống phòng tập gym và yoga của CITIGYM có mặt khắp các quận TP.HCM.\nLựa chọn phòng tập gần bạn nhất để có thể tập luyện dễ dàng và tiết kiệm thời gian.",
+      "districtPlaceholder": "Chọn quận gần bạn",
+      "allDistricts": "Tất cả",
+      "empty": "Không tìm thấy câu lạc bộ tại khu vực này."
+    },
+    "registration": {
+      "title": "ĐĂNG KÝ THAM QUAN CÂU LẠC BỘ",
+      "fullNamePlaceholder": "Họ và tên",
+      "phonePlaceholder": "Số điện thoại",
+      "clubPlaceholder": "Câu lạc bộ bạn muốn tham quan",
+      "callTimePlaceholder": "Giờ nào chúng tôi có thể gọi bạn?",
+      "privacyConsentBefore": "Tôi đã đọc, đồng ý với",
+      "privacyPolicyLabel": "Chính sách bảo mật",
+      "privacyConsentAfter": "và đồng ý chia sẻ thông tin này để nhận ưu đãi tập trải nghiệm.",
+      "promotionConsentLabel": "Tôi đồng ý nhận thông báo về các ưu đãi mới, tài liệu tập luyện miễn phí qua Email/SMS/ZNS.",
+      "submit": "ĐĂNG KÝ NGAY",
+      "submitting": "ĐANG GỬI...",
+      "success": "Đăng ký thành công. Chúng tôi sẽ sớm liên hệ với bạn.",
+      "error": "Không thể gửi đăng ký. Vui lòng thử lại."
+    },
+    "detail": {
+      "breadcrumbClubs": "Câu lạc bộ",
+      "bannerAlt": "Hình ảnh câu lạc bộ {clubName}",
+      "address": "Địa điểm",
+      "openingHours": "Giờ hoạt động",
+      "phone": "Liên hệ",
+      "viewSchedule": "Xem lịch học",
+      "viewMemberships": "Xem chính sách giá"
+    }
+  },
+  "schedulePage": {
+    "title": "LỊCH HỌC",
+    "intro": "Lịch học tại các câu lạc bộ CITIGYM sẽ được cập nhật tại đây.",
+    "details": "Vui lòng liên hệ câu lạc bộ gần bạn để biết lịch học mới nhất.",
+    "backHome": "VỀ TRANG CHỦ"
+  }
+}
