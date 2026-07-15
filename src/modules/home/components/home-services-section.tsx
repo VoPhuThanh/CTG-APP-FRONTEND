@@ -108,7 +108,7 @@ export function HomeServicesSection({
   const visibleServices = services.slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 px-8 py-20 text-center">
+    <section className="relative overflow-hidden bg-slate-50 px-5 py-14 text-center sm:px-8 sm:py-16 xl:py-20">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(148,163,184,0.18),transparent_55%)]" />
 
       <div className="relative mx-auto max-w-455">
@@ -122,7 +122,7 @@ export function HomeServicesSection({
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 xl:mt-14 xl:grid-cols-4">
           {visibleServices.map((service) => (
             <ServiceCard key={service.id} service={service} locale={locale} />
           ))}

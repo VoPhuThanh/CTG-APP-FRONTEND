@@ -79,10 +79,96 @@
     }
   },
   "services": {
-    "pageTitle": "Dịch vụ",
-    "pageDescription": "Danh sách dịch vụ sẽ được xây dựng ở bước tiếp theo.",
-    "detailTitle": "Chi tiết dịch vụ",
-    "detailDescription": "Trang chi tiết dịch vụ sẽ được xây dựng ở bước tiếp theo."
+    "banner": {
+      "title": "DỊCH VỤ",
+      "imageAlt": "Hội viên CITIGYM tập luyện với thiết bị cardio"
+    },
+    "selector": {
+      "eyebrow": "Tập luyện theo cách của bạn",
+      "title": "Chọn dịch vụ phù hợp",
+      "description": "Chọn trải nghiệm tập luyện phù hợp với mục tiêu của bạn, sau đó khám phá các lựa chọn hiện có.",
+      "ariaLabel": "Các dịch vụ hiện có tại CITIGYM",
+      "selectAriaLabel": "Chọn {name}"
+    },
+    "selected": {
+      "eyebrow": "Dịch vụ đã chọn",
+      "variantCount": "{count} lựa chọn"
+    },
+    "variants": {
+      "title": "Các lựa chọn {service}",
+      "metadata": {
+        "duration": "{minutes} phút",
+        "caloriesRange": "{min}–{max} kcal",
+        "caloriesFrom": "Từ {min} kcal",
+        "caloriesUpTo": "Tối đa {max} kcal"
+      },
+      "skillLevels": {
+        "beginner": "Cơ bản",
+        "intermediate": "Trung cấp",
+        "advanced": "Nâng cao",
+        "allLevels": "Mọi trình độ"
+      }
+    },
+    "actions": {
+      "loadMore": "Xem thêm",
+      "loading": "Đang tải...",
+      "retry": "Thử lại",
+      "viewVariant": "Xem chi tiết {name}"
+    },
+    "states": {
+      "noServices": "Hiện chưa có dịch vụ nào.",
+      "noVariants": "Hiện chưa có lựa chọn nào cho dịch vụ này.",
+      "servicesError": "Không thể tải danh sách dịch vụ lúc này. Vui lòng thử lại.",
+      "variantsError": "Không thể tải các lựa chọn của dịch vụ này. Vui lòng thử lại.",
+      "imageUnavailable": "Hình ảnh sẽ sớm được cập nhật"
+    },
+    "detail": {
+      "breadcrumbServices": "Dịch vụ",
+      "bannerAlt": "Lớp tập {variantName}",
+      "modelAlt": "Huấn luyện viên minh họa bài tập {variantName}",
+      "carousel": {
+        "previousFact": "Xem thông tin lớp trước",
+        "nextFact": "Xem thông tin lớp tiếp theo",
+        "previousBenefit": "Xem lợi ích tập luyện trước",
+        "nextBenefit": "Xem lợi ích tập luyện tiếp theo"
+      },
+      "facts": {
+        "unavailable": "Đang cập nhật",
+        "duration": {
+          "label": "Thời lượng",
+          "value": "{minutes} phút"
+        },
+        "calories": {
+          "label": "Calories",
+          "range": "{min}–{max} kcal",
+          "from": "Từ {min} kcal",
+          "upTo": "Tối đa {max} kcal"
+        },
+        "clubs": {
+          "label": "Có tại",
+          "count": "{count} câu lạc bộ",
+          "updating": "Đang cập nhật địa điểm"
+        },
+        "skill": {
+          "label": "Kỹ năng",
+          "levels": {
+            "beginner": "Cơ bản",
+            "intermediate": "Trung cấp",
+            "advanced": "Nâng cao",
+            "allLevels": "Mọi trình độ",
+            "unknown": "Mọi trình độ"
+          }
+        }
+      },
+      "benefits": {
+        "title": "Lợi ích tập luyện",
+        "fallbackDescription": "Xây dựng thói quen tập luyện cân bằng với {variantName} và tiến bộ theo nhịp độ phù hợp với thể trạng của bạn.",
+        "strength": "Tăng cường sức mạnh",
+        "flexibility": "Linh hoạt và dẻo dai",
+        "endurance": "Cải thiện sức bền",
+        "cardio": "Sức khỏe tim mạch"
+      }
+    }
   },
   "privacyPolicy": {
     "title": "CHÍNH SÁCH BẢO MẬT",
@@ -140,7 +226,7 @@
     "gallery": {
       "title": "TẬP LUYỆN Ở CÂU LẠC BỘ GẦN BẠN",
       "description": "Hệ thống phòng tập gym và yoga của CITIGYM có mặt khắp các quận TP.HCM.\nLựa chọn phòng tập gần bạn nhất để có thể tập luyện dễ dàng và tiết kiệm thời gian.",
-      "districtPlaceholder": "Chọn quận gần bạn",
+      "districtPlaceholder": "Chọn nơi gần bạn",
       "allDistricts": "Tất cả",
       "empty": "Không tìm thấy câu lạc bộ tại khu vực này."
     },

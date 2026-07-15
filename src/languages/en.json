@@ -79,10 +79,96 @@
     }
   },
   "services": {
-    "pageTitle": "Services",
-    "pageDescription": "The full services page will be built in the next step.",
-    "detailTitle": "Service detail",
-    "detailDescription": "The service detail page will be built in the next step."
+    "banner": {
+      "title": "SERVICES",
+      "imageAlt": "CITIGYM member training on cardio equipment"
+    },
+    "selector": {
+      "eyebrow": "Train your way",
+      "title": "Choose a service",
+      "description": "Select the training experience that fits your goal, then explore the available options.",
+      "ariaLabel": "Available CITIGYM services",
+      "selectAriaLabel": "Select {name}"
+    },
+    "selected": {
+      "eyebrow": "Selected service",
+      "variantCount": "{count, plural, =0 {No offerings} one {# offering} other {# offerings}}"
+    },
+    "variants": {
+      "title": "{service} options",
+      "metadata": {
+        "duration": "{minutes} min",
+        "caloriesRange": "{min}–{max} kcal",
+        "caloriesFrom": "From {min} kcal",
+        "caloriesUpTo": "Up to {max} kcal"
+      },
+      "skillLevels": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced",
+        "allLevels": "All levels"
+      }
+    },
+    "actions": {
+      "loadMore": "Load more",
+      "loading": "Loading...",
+      "retry": "Try again",
+      "viewVariant": "View {name} details"
+    },
+    "states": {
+      "noServices": "No services are currently available.",
+      "noVariants": "No offerings are currently available for this service.",
+      "servicesError": "Services could not be loaded right now. Please try again.",
+      "variantsError": "The offerings for this service could not be loaded. Please try again.",
+      "imageUnavailable": "Image coming soon"
+    },
+    "detail": {
+      "breadcrumbServices": "Services",
+      "bannerAlt": "{variantName} training class",
+      "modelAlt": "Trainer demonstrating {variantName}",
+      "carousel": {
+        "previousFact": "Show previous class fact",
+        "nextFact": "Show next class fact",
+        "previousBenefit": "Show previous training benefit",
+        "nextBenefit": "Show next training benefit"
+      },
+      "facts": {
+        "unavailable": "Updating",
+        "duration": {
+          "label": "Duration",
+          "value": "{minutes} minutes"
+        },
+        "calories": {
+          "label": "Calories",
+          "range": "{min}–{max} kcal",
+          "from": "From {min} kcal",
+          "upTo": "Up to {max} kcal"
+        },
+        "clubs": {
+          "label": "Available at",
+          "count": "{count, plural, one {# club} other {# clubs}}",
+          "updating": "Availability updating"
+        },
+        "skill": {
+          "label": "Skill",
+          "levels": {
+            "beginner": "Beginner",
+            "intermediate": "Intermediate",
+            "advanced": "Advanced",
+            "allLevels": "All levels",
+            "unknown": "All levels"
+          }
+        }
+      },
+      "benefits": {
+        "title": "Exercise benefits",
+        "fallbackDescription": "Build a balanced routine with {variantName} and progress at a pace that suits your fitness level.",
+        "strength": "Improved strength",
+        "flexibility": "Flexibility and mobility",
+        "endurance": "Improved endurance",
+        "cardio": "Cardiovascular health"
+      }
+    }
   },
   "privacyPolicy": {
     "title": "PRIVACY POLICY",

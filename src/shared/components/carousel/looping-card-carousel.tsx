@@ -42,8 +42,9 @@ function getVisibleCount(
     desktop: number;
   },
 ): number {
-  if (width >= 900) return counts.desktop;
+  if (width >= 1080) return counts.desktop;
   if (width >= 640) return counts.tablet;
+
   return counts.mobile;
 }
 
@@ -89,7 +90,6 @@ function buildWrappedItems<T>(
 export function LoopingCardCarousel<T>({
   items,
   activeIndex,
-  onSelect,
   onNext,
   onPrevious,
   renderItem,
@@ -103,7 +103,8 @@ export function LoopingCardCarousel<T>({
 
   const [containerWidth, setContainerWidth] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
-  const [isInstantSnap, setIsInstantSnap] = useState(false);
+  const previousActiveIndexRef = useRef(activeIndex);
+  const hasPositionedTrackRef = useRef(false);
 
   const resolvedVisibleCount = useMemo(
     () => ({
@@ -118,6 +119,10 @@ export function LoopingCardCarousel<T>({
     () => getVisibleCount(containerWidth, resolvedVisibleCount),
     [containerWidth, resolvedVisibleCount],
   );
+
+  useEffect(() => {
+    hasPositionedTrackRef.current = false;
+  }, [visibleCount]);
 
   const hasLoop = items.length > 1;
   const cloneCount = hasLoop ? Math.min(visibleCount, items.length) : 0;
@@ -146,45 +151,65 @@ export function LoopingCardCarousel<T>({
   }, []);
 
   useEffect(() => {
-    if (!containerWidth) return;
+    if (!containerWidth) {
+      return;
+    }
 
-    const controls = animate(x, -visualIndex * slideWidth, {
-      duration: isInstantSnap ? 0 : 0.45,
+    const previousActiveIndex = previousActiveIndexRef.current;
+    const realVisualIndex = hasLoop ? activeIndex + cloneCount : activeIndex;
+
+    if (!hasPositionedTrackRef.current) {
+      previousActiveIndexRef.current = activeIndex;
+      x.set(-realVisualIndex * slideWidth);
+      hasPositionedTrackRef.current = true;
+      return;
+    }
+
+    previousActiveIndexRef.current = activeIndex;
+
+    const isForwardWrap =
+      hasLoop && previousActiveIndex === items.length - 1 && activeIndex === 0;
+
+    const isBackwardWrap =
+      hasLoop && previousActiveIndex === 0 && activeIndex === items.length - 1;
+
+    const animatedVisualIndex = isForwardWrap
+      ? cloneCount + items.length
+      : isBackwardWrap
+        ? cloneCount - 1
+        : realVisualIndex;
+
+    let cancelled = false;
+
+    const controls = animate(x, -animatedVisualIndex * slideWidth, {
+      duration: 0.45,
       ease: [0.22, 1, 0.36, 1],
     });
 
-    return controls.stop;
-  }, [containerWidth, isInstantSnap, slideWidth, visualIndex, x]);
+    if (isForwardWrap || isBackwardWrap) {
+      void controls.then(() => {
+        if (!cancelled) {
+          x.set(-realVisualIndex * slideWidth);
+        }
+      });
+    }
+
+    return () => {
+      cancelled = true;
+      controls.stop();
+    };
+  }, [
+    activeIndex,
+    cloneCount,
+    containerWidth,
+    hasLoop,
+    items.length,
+    slideWidth,
+    x,
+  ]);
 
   if (items.length === 0) {
     return null;
-  }
-
-  function snapToRealIndex(realIndex: number) {
-    if (!containerWidth) return;
-
-    const nextVisualIndex = hasLoop ? realIndex + cloneCount : realIndex;
-
-    setIsInstantSnap(true);
-    onSelect(realIndex);
-
-    requestAnimationFrame(() => {
-      x.set(-nextVisualIndex * slideWidth);
-      setIsInstantSnap(false);
-    });
-  }
-
-  function animateToCloneAndSnap(cloneVisualIndex: number, realIndex: number) {
-    if (!containerWidth) return;
-
-    const controls = animate(x, -cloneVisualIndex * slideWidth, {
-      duration: 0.42,
-      ease: [0.22, 1, 0.36, 1],
-    });
-
-    controls.then(() => {
-      snapToRealIndex(realIndex);
-    });
   }
 
   return (
@@ -211,21 +236,11 @@ export function LoopingCardCarousel<T>({
           if (!containerWidth) return;
 
           if (info.offset.x <= -SWIPE_THRESHOLD) {
-            if (activeIndex === items.length - 1) {
-              animateToCloneAndSnap(cloneCount + items.length, 0);
-              return;
-            }
-
             onNext();
             return;
           }
 
           if (info.offset.x >= SWIPE_THRESHOLD) {
-            if (activeIndex === 0) {
-              animateToCloneAndSnap(cloneCount - 1, items.length - 1);
-              return;
-            }
-
             onPrevious();
             return;
           }

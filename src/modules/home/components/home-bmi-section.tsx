@@ -182,11 +182,11 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
   }
 
   return (
-    <section className="bg-white px-6 py-20 text-slate-800 md:px-8 lg:py-24">
+    <section className="bg-white px-5 py-14 text-slate-800 sm:px-8 sm:py-16 xl:py-24">
       <Reveal direction="up" distance={36}>
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 xl:grid-cols-[1.05fr_0.95fr] xl:gap-16">
           {/* Static image */}
-          <div className="relative min-h-110 lg:min-h-152.5">
+          <div className="relative min-h-96 sm:min-h-120 xl:min-h-152.5">
             <div className="pointer-events-none absolute inset-8 opacity-60">
               <div className="absolute left-[8%] top-[8%] h-1 w-44 -rotate-45 bg-slate-100" />
               <div className="absolute left-[2%] top-[30%] h-1 w-64 -rotate-45 bg-slate-100" />

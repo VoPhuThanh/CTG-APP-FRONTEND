@@ -56,11 +56,11 @@ export function ClubIntroductionSection({
           }}
         />
 
-        <div className="relative mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="relative mx-auto grid max-w-6xl items-start gap-10 xl:grid-cols-2 xl:gap-16">
           <div>
             <h2
               style={headingStyle}
-              className={`max-w-xl bg-cover bg-center text-5xl font-black uppercase leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl ${
+              className={`max-w-xl bg-cover bg-center text-4xl font-black uppercase leading-[1.05] tracking-tight sm:text-5xl xl:text-7xl ${
                 club.coverImageUrl
                   ? 'bg-clip-text text-transparent'
                   : 'text-slate-900'

@@ -72,14 +72,14 @@ function PostCard({
             event.preventDefault();
           }
         }}
-        className="group relative block aspect-4/3 overflow-hidden bg-slate-200"
+        className="group relative block aspect-16/9 overflow-hidden bg-slate-200"
       >
         {post.coverImageUrl ? (
           <Image
             src={post.coverImageUrl}
             alt={title}
             fill
-            sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
@@ -88,11 +88,11 @@ function PostCard({
 
         <div className="absolute inset-0 bg-red-900/0 transition duration-300 group-hover:bg-red-900/20" />
 
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-20 -translate-x-1/2 -skew-x-12 bg-white/15 opacity-0 transition duration-300 group-hover:opacity-100" />
+        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-16 -translate-x-1/2 -skew-x-12 bg-white/15 opacity-0 transition duration-300 group-hover:opacity-100" />
       </Link>
 
-      <div className="px-6 py-5 text-left">
-        <p className="text-base leading-7 text-slate-700">
+      <div className="px-4 py-4 text-left sm:px-5">
+        <p className="text-sm leading-6 text-slate-700">
           {readableDescription.text}
 
           {readableDescription.isLong && (
@@ -139,7 +139,7 @@ export function HomePostsSection({
   }
 
   return (
-    <section className="relative overflow-hidden px-8 py-20 text-white">
+    <section className="relative overflow-hidden px-5 py-12 text-white sm:px-8 sm:py-14 xl:py-16">
       <div
         className="pointer-events-none absolute -inset-4 scale-105 bg-cover bg-center bg-no-repeat"
         style={{
@@ -149,18 +149,18 @@ export function HomePostsSection({
 
       <div className="pointer-events-none absolute inset-0 bg-red-700/75" />
 
-      <div className="relative mx-auto max-w-7xl">
+      <div className="relative mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl font-black uppercase tracking-wide">
+          <h2 className="text-2xl font-black uppercase tracking-wide sm:text-3xl">
             {title}
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/90">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">
             {subtitle}
           </p>
         </div>
 
-        <div className="relative mx-auto mt-14 max-w-6xl bg-white px-4 py-6 text-slate-800 shadow-xl md:px-5">
+        <div className="relative mx-auto mt-8 max-w-6xl bg-white px-3 py-4 text-slate-800 shadow-xl sm:px-4 sm:py-5">
           <LoopingCardCarousel
             items={posts}
             activeIndex={activeIndex}
@@ -187,7 +187,7 @@ export function HomePostsSection({
             <CarouselArrows
               onPrevious={goToPrevious}
               onNext={goToNext}
-              className="[&>button]:bg-black/10 [&>button]:text-white [&>button:hover]:bg-black/25"
+              className="[&>button]:size-11 [&>button]:bg-black/10 [&>button]:text-white [&>button:hover]:bg-black/25"
             />
           )}
         </div>
@@ -197,7 +197,7 @@ export function HomePostsSection({
             count={posts.length}
             activeIndex={activeIndex}
             onSelect={goToIndex}
-            className="mt-6 [&_button]:bg-white/40 [&_button]:data-[active=true]:bg-white"
+            className="mt-4 [&_button]:bg-white/40 [&_button]:data-[active=true]:bg-white"
           />
         )}
       </div>

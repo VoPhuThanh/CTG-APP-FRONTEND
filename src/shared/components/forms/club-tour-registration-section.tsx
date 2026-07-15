@@ -36,6 +36,7 @@ type ClubTourRegistrationSectionProps = {
   successMessage: string;
   errorMessage: string;
   backgroundImageSrc?: string;
+  interestedServiceId?: string;
 };
 
 type RegistrationFormState = {
@@ -74,6 +75,7 @@ export function ClubTourRegistrationSection({
   successMessage,
   errorMessage,
   backgroundImageSrc = '/images/club-tour-registration-bg.jpg',
+  interestedServiceId,
 }: Readonly<ClubTourRegistrationSectionProps>) {
   const [form, setForm] = useState<RegistrationFormState>(INITIAL_FORM_STATE);
   const [status, setStatus] = useState<SubmissionStatus>('idle');
@@ -108,6 +110,7 @@ export function ClubTourRegistrationSection({
         source: 'booking_form',
         preferredClubId: form.preferredClubId,
         preferredCallTime: form.preferredCallTime,
+        interestedServiceId,
         consentAccepted: true,
         promotionConsentAccepted: form.promotionConsentAccepted,
       });
@@ -121,7 +124,7 @@ export function ClubTourRegistrationSection({
 
   return (
     <Reveal direction="up" distance={36} once>
-      <section className="relative isolate overflow-hidden px-5 text-white sm:px-8 py-14 sm:py-16 lg:min-h-128">
+      <section className="relative isolate overflow-hidden px-5 text-white sm:px-8 py-8 sm:py-10 lg:min-h-104">
         <Image
           src={backgroundImageSrc}
           alt=""
@@ -266,7 +269,7 @@ export function ClubTourRegistrationSection({
                   {privacyConsentBefore}{' '}
                   <Link
                     href="/privacy-policy"
-                    className="font-bold underline underline-offset-2 transition hover:text-red-300"
+                    className="font-bold hover:underline underline-offset-2 transition"
                   >
                     {privacyPolicyLabel}
                   </Link>{' '}

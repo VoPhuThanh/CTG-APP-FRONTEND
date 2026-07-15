@@ -56,11 +56,11 @@ export function HomeBeforeAfterSection({
   };
 
   return (
-    <section className="bg-white px-6 py-20 text-slate-800 md:px-8 lg:py-24">
+    <section className="bg-white px-5 py-14 text-slate-800 sm:px-8 sm:py-16 xl:py-24">
       <Reveal direction="up" distance={36}>
-        <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 xl:grid-cols-[0.9fr_1.1fr] xl:gap-16">
           {/* Static copy */}
-          <div className="order-2 lg:order-1">
+          <div className="order-2 xl:order-1">
             <h2 className="text-3xl font-black uppercase tracking-wide text-slate-700 md:text-4xl">
               {title}
             </h2>
@@ -73,7 +73,7 @@ export function HomeBeforeAfterSection({
           </div>
 
           {/* Comparison carousel */}
-          <div className="order-1 lg:order-2">
+          <div className="order-1 xl:order-2">
             <div className="relative overflow-hidden">
               <AnimatePresence
                 initial={false}

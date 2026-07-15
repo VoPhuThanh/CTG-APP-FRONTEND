@@ -6,13 +6,13 @@ import {
   getPublicClubBySlug,
   getPublicClubs,
 } from '@/modules/clubs/api/club.api';
-import { ClubDetailHeading } from '@/modules/clubs/components/club-detail-heading';
 import { ClubFacilitiesSection } from '@/modules/clubs/components/club-facilities-section';
 import { ClubImageGallery } from '@/modules/clubs/components/club-image-gallery';
 import { ClubIntroductionSection } from '@/modules/clubs/components/club-introduction-section';
 import type { PublicClub } from '@/modules/clubs/types/club.types';
 import { ClubTourRegistrationSection } from '@/shared/components/forms/club-tour-registration-section';
 import { MainPageBanner } from '@/shared/components/pages/main-page-banner';
+import { DetailPageHeading } from '@/shared/components/pages/detail-page-heading';
 import { PublicApiError } from '@/shared/lib/public-api-client';
 import { getLocalizedName } from '@/shared/utils/localized-field';
 
@@ -57,9 +57,15 @@ export default async function ClubDetailPage({
 
   return (
     <main>
-      <ClubDetailHeading
-        clubName={clubName}
-        clubsLabel={t('detail.breadcrumbClubs')}
+      <DetailPageHeading
+        title={clubName}
+        breadcrumbs={[
+          {
+            label: t('detail.breadcrumbClubs'),
+            href: '/clubs',
+          },
+          { label: clubName },
+        ]}
       />
 
       <MainPageBanner

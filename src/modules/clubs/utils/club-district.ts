@@ -32,7 +32,7 @@ function extractVietnameseDistrict(address: string): DistrictMatch | null {
     };
   }
 
-  const districtMatch = address.match(/(?:Quận|Huyện)\s+([^,]+)/i);
+  const districtMatch = address.match(/(?:Quận|Huyện|Phường)\s+([^,]+)/i);
 
   if (!districtMatch) {
     return null;
@@ -54,7 +54,9 @@ function extractEnglishDistrict(address: string): DistrictMatch | null {
     };
   }
 
-  const prefixMatch = address.match(/(?:Rural District|District)\s+([^,]+)/i);
+  const prefixMatch = address.match(
+    /(?:Rural District|District|Ward)\s+([^,]+)/i,
+  );
 
   if (prefixMatch) {
     return {

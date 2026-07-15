@@ -55,7 +55,7 @@ export function FloatingPromo() {
             duration: 0.45,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="fixed bottom-6 left-6 z-50 hidden w-72 overflow-hidden rounded-sm bg-white shadow-2xl md:block"
+          className="fixed bottom-6 left-6 z-50 hidden w-72 overflow-hidden rounded-sm bg-white shadow-2xl xl:block"
         >
           <button
             type="button"

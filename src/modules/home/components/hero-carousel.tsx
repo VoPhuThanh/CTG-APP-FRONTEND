@@ -78,7 +78,7 @@ export function HeroCarousel({ banners, locale }: Readonly<HeroCarouselProps>) {
         onSelect={goToIndex}
         onNext={goToNext}
         onPrevious={goToPrevious}
-        className="aspect-1920/760 min-h-105 max-h-[calc(100vh-96px)] w-full bg-slate-950"
+        className="aspect-4/3 min-h-70 w-full bg-slate-950 sm:aspect-16/8 sm:min-h-90 xl:aspect-1920/760 xl:max-h-[calc(100vh-76px)]"
         renderItem={(banner, index) => (
           <BannerSlide banner={banner} locale={locale} priority={index === 0} />
         )}

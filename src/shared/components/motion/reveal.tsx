@@ -3,12 +3,14 @@
 import { motion, type HTMLMotionProps } from 'motion/react';
 
 type RevealDirection = 'up' | 'down' | 'left' | 'right' | 'none';
+type RevealAmount = number | 'some' | 'all';
 
 type RevealProps = HTMLMotionProps<'div'> & {
   direction?: RevealDirection;
   delay?: number;
   distance?: number;
   once?: boolean;
+  amount?: RevealAmount;
 };
 
 function getInitialPosition(direction: RevealDirection, distance: number) {
@@ -32,6 +34,7 @@ export function Reveal({
   delay = 0,
   distance = 48,
   once = true,
+  amount = 'some',
   ...props
 }: Readonly<RevealProps>) {
   return (
@@ -47,7 +50,7 @@ export function Reveal({
       }}
       viewport={{
         once,
-        amount: 0.25,
+        amount,
       }}
       transition={{
         duration: 0.65,
