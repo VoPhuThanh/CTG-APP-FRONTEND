@@ -170,6 +170,126 @@
       }
     }
   },
+  "memberships": {
+    "banner": {
+      "title": "MEMBERSHIP PRICING",
+      "imageAlt": "CITIGYM member training with strength equipment"
+    },
+    "configurator": {
+      "eyebrow": "Choose your membership",
+      "title": "Build the membership that fits your routine",
+      "levelSelector": "Available membership levels",
+      "planSelector": "Available membership durations",
+      "recommended": "Recommended",
+      "imageAlt": "{name} membership at CITIGYM"
+    },
+    "pricing": {
+      "duration": "Duration",
+      "durationUnit": "Months",
+      "durationValue": "{months, plural, one {# month} other {# months}}",
+      "total": "Total price",
+      "monthlyEstimate": "Approx. per month",
+      "dailyEstimate": "Approx. per day",
+      "unavailable": "Pricing information is being updated."
+    },
+    "description": {
+      "title": "About {name}"
+    },
+    "benefits": {
+      "title": "Included with {name}",
+      "unavailable": "Benefit information is being updated.",
+      "details": "View details"
+    },
+    "comparison": {
+      "expand": "Compare membership levels",
+      "collapse": "Collapse comparison",
+      "title": "Compare membership levels",
+      "description": "See which benefits are included across the currently published membership levels.",
+      "differencesOnly": "Show differences only",
+      "selectedLevel": "Selected membership",
+      "compareWith": "Compare with",
+      "included": "Included",
+      "notIncluded": "Not included",
+      "noDifferences": "No differing benefits match this comparison.",
+      "benefitColumn": "Benefits",
+      "tableCaption": "Membership benefit comparison"
+    },
+    "actions": {
+      "retry": "Try again"
+    },
+    "error": {
+      "title": "Memberships could not be loaded",
+      "description": "The current membership catalogue is temporarily unavailable. Please try again."
+    },
+    "empty": {
+      "title": "Memberships are being updated",
+      "description": "No published membership levels are available right now."
+    },
+    "registrationUnavailable": {
+      "title": "Club registration is temporarily unavailable",
+      "description": "Membership information is still available. Please try loading the club options again."
+    }
+  },
+  "news": {
+    "seo": {
+      "catalogueTitle": "News | CITIGYM",
+      "catalogueDescription": "Explore CITIGYM training guides, member stories, fitness knowledge, and club updates."
+    },
+    "banner": {
+      "title": "NEWS",
+      "imageAlt": "CITIGYM training space and fitness news"
+    },
+    "toolbar": {
+      "all": "All",
+      "categoriesLabel": "News categories",
+      "searchLabel": "Search news",
+      "searchPlaceholder": "Search articles",
+      "searchButton": "Search",
+      "clearSearch": "Clear search"
+    },
+    "results": {
+      "title": "Latest news",
+      "total": "{count, plural, =0 {No articles} one {# article} other {# articles}}",
+      "search": "{count, plural, =0 {No results} one {# result} other {# results}} for “{search}”",
+      "category": "{count, plural, =0 {No articles} one {# article} other {# articles}} in {category}",
+      "searchInCategory": "{count, plural, =0 {No results} one {# result} other {# results}} for “{search}” in {category}"
+    },
+    "cards": {
+      "dateUnavailable": "Publication date updating",
+      "imageUnavailable": "Image coming soon"
+    },
+    "pagination": {
+      "label": "News pages",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Go to page {page}"
+    },
+    "states": {
+      "categoriesUnavailable": "News categories are temporarily unavailable. All public articles are still shown below.",
+      "errorTitle": "News could not be loaded",
+      "errorDescription": "The news catalogue is temporarily unavailable. Please try again.",
+      "noPostsTitle": "News is being updated",
+      "noPostsDescription": "No public articles are available right now.",
+      "noResultsTitle": "No matching articles",
+      "noResultsDescription": "Try another search or clear the current filters."
+    },
+    "actions": {
+      "retry": "Try again",
+      "clearFilters": "Clear filters"
+    },
+    "detail": {
+      "bannerAlt": "Cover image for {title}",
+      "otherNews": "Other news",
+      "noRelatedPosts": "No related articles are available right now.",
+      "contentUnavailableTitle": "Full article coming soon",
+      "contentUnavailableDescription": "The article details are not available right now. You can still browse related news below.",
+      "fallbackNotice": "The requested English article is unavailable, so the Vietnamese version is shown below."
+    },
+    "registrationUnavailable": {
+      "title": "Club registration is temporarily unavailable",
+      "description": "The article is still available. Please reload to try the club options again."
+    }
+  },
   "privacyPolicy": {
     "title": "PRIVACY POLICY",
     "intro": "CITIGYM respects your privacy and is committed to protecting the personal information you provide.",

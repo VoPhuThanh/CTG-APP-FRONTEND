@@ -37,6 +37,7 @@ type ClubTourRegistrationSectionProps = {
   errorMessage: string;
   backgroundImageSrc?: string;
   interestedServiceId?: string;
+  interestedMembershipLevelId?: string;
 };
 
 type RegistrationFormState = {
@@ -76,6 +77,7 @@ export function ClubTourRegistrationSection({
   errorMessage,
   backgroundImageSrc = '/images/club-tour-registration-bg.jpg',
   interestedServiceId,
+  interestedMembershipLevelId,
 }: Readonly<ClubTourRegistrationSectionProps>) {
   const [form, setForm] = useState<RegistrationFormState>(INITIAL_FORM_STATE);
   const [status, setStatus] = useState<SubmissionStatus>('idle');
@@ -111,6 +113,7 @@ export function ClubTourRegistrationSection({
         preferredClubId: form.preferredClubId,
         preferredCallTime: form.preferredCallTime,
         interestedServiceId,
+        interestedMembershipLevelId,
         consentAccepted: true,
         promotionConsentAccepted: form.promotionConsentAccepted,
       });

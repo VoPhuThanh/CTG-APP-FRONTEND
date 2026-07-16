@@ -1,18 +1,22 @@
 import { publicApiClient } from '@/shared/lib/public-api-client';
 
-import type { PaginatedPublicPosts, PublicPost } from '../types/post.types';
-
-type GetPublicPostsOptions = {
-  limit?: number;
-  categorySlug?: string;
-  isFeatured?: boolean;
-};
+import type {
+  GetPublicPostsOptions,
+  PaginatedPublicPosts,
+  PublicPost,
+  PublicPostCategory,
+} from '../types/post.types';
 
 function buildPublicPostsPath(options: GetPublicPostsOptions = {}) {
   const params = new URLSearchParams();
 
-  params.set('page', '1');
+  params.set('page', String(options.page ?? 1));
   params.set('limit', String(options.limit ?? 12));
+
+  const search = options.search?.trim();
+  if (search) {
+    params.set('search', search);
+  }
 
   if (options.categorySlug) {
     params.set('categorySlug', options.categorySlug);
@@ -41,9 +45,19 @@ export async function getPublicFeaturedPosts(
 export async function getPublicPosts(
   options: GetPublicPostsOptions = {},
 ): Promise<PaginatedPublicPosts> {
-  return publicApiClient<PaginatedPublicPosts>(buildPublicPostsPath(options));
+  return publicApiClient<PaginatedPublicPosts>(buildPublicPostsPath(options), {
+    signal: options.signal,
+  });
 }
 
 export function getPublicPostBySlug(slug: string): Promise<PublicPost> {
-  return publicApiClient<PublicPost>(`/posts/public/${slug}`);
+  return publicApiClient<PublicPost>(
+    `/posts/public/${encodeURIComponent(slug)}`,
+  );
+}
+
+export function getPublicPostCategories(): Promise<PublicPostCategory[]> {
+  return publicApiClient<PublicPostCategory[]>('/posts/public/categories', {
+    next: { revalidate: 300 },
+  });
 }

@@ -5,6 +5,10 @@ const API_BASE_URL =
 
 type PublicApiClientOptions = Omit<RequestInit, 'headers'> & {
   headers?: HeadersInit;
+  next?: {
+    revalidate?: number | false;
+    tags?: string[];
+  };
 };
 
 async function parseResponseBody(response: Response): Promise<unknown> {
@@ -33,11 +37,16 @@ export async function publicApiClient<T>(
     headers.set('Content-Type', 'application/json');
   }
 
-  const response = await fetch(`${API_BASE_URL}${path}`, {
+  const requestOptions: PublicApiClientOptions = {
     ...options,
     headers,
-    cache: options.cache ?? 'no-store',
-  });
+  };
+
+  if (options.cache === undefined && options.next === undefined) {
+    requestOptions.cache = 'no-store';
+  }
+
+  const response = await fetch(`${API_BASE_URL}${path}`, requestOptions);
 
   const body = await parseResponseBody(response);
 

@@ -26,7 +26,7 @@ type HomePostsSectionProps = {
 };
 
 function getPostHref(post: PublicPost) {
-  return `/posts/${post.slug}`;
+  return `/news/${post.slug}`;
 }
 
 function getReadableDescription(description: string) {

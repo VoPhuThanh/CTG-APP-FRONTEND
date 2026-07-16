@@ -3,7 +3,16 @@ export type PublicPostCategory = {
   nameEn: string;
   nameVi: string;
   slug: string;
-  isActive?: boolean;
+  descriptionEn: string | null;
+  descriptionVi: string | null;
+};
+
+export type PublicPostCategorySummary = {
+  id: string;
+  nameEn: string;
+  nameVi: string;
+  slug: string;
+  isActive: boolean;
 };
 
 export type PublicPost = {
@@ -11,7 +20,7 @@ export type PublicPost = {
   titleEn: string;
   titleVi: string;
   slug: string;
-  category: PublicPostCategory;
+  category: PublicPostCategorySummary;
   shortDescriptionEn: string | null;
   shortDescriptionVi: string | null;
   contentUrlEn: string | null;
@@ -31,4 +40,13 @@ export type PaginatedPublicPosts = {
     hasNextPage: boolean;
     hasPreviousPage: boolean;
   };
+};
+
+export type GetPublicPostsOptions = {
+  page?: number;
+  limit?: number;
+  search?: string;
+  categorySlug?: string;
+  isFeatured?: boolean;
+  signal?: AbortSignal;
 };

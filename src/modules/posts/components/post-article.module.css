@@ -1,0 +1,159 @@
+.content {
+  color: #334155;
+  font-size: 1rem;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.content > :first-child {
+  margin-top: 0;
+}
+
+.content > :last-child {
+  margin-bottom: 0;
+}
+
+.content h2,
+.content h3,
+.content h4 {
+  color: #0f172a;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 0.8em;
+  margin-top: 1.8em;
+}
+
+.content h2 {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+}
+
+.content h3 {
+  font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+}
+
+.content h4 {
+  font-size: 1.1rem;
+}
+
+.content p,
+.content ul,
+.content ol,
+.content blockquote,
+.content figure,
+.content table,
+.content pre {
+  margin-bottom: 1.35rem;
+}
+
+.content ul,
+.content ol {
+  padding-left: 1.5rem;
+}
+
+.content ul {
+  list-style: disc;
+}
+
+.content ol {
+  list-style: decimal;
+}
+
+.content li + li {
+  margin-top: 0.45rem;
+}
+
+.content a {
+  color: #b91c1c;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.content a:hover {
+  color: #7f1d1d;
+}
+
+.content blockquote {
+  border-left: 4px solid #b91c1c;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 1.05rem;
+  font-style: italic;
+  padding: 1.1rem 1.25rem;
+}
+
+.content figure {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.content img {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.content figcaption {
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  margin-top: 0.55rem;
+  text-align: center;
+}
+
+.content table {
+  border-collapse: collapse;
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  width: max-content;
+}
+
+.content th,
+.content td {
+  border: 1px solid #cbd5e1;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+}
+
+.content th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.content code {
+  background: #f1f5f9;
+  border-radius: 0.2rem;
+  font-size: 0.9em;
+  padding: 0.15em 0.35em;
+}
+
+.content pre {
+  background: #0f172a;
+  color: #f8fafc;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+}
+
+.content pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.content hr {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 2rem 0;
+}
+
+@media (min-width: 640px) {
+  .content {
+    font-size: 1.05rem;
+  }
+}

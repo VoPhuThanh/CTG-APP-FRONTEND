@@ -170,6 +170,126 @@
       }
     }
   },
+  "memberships": {
+    "banner": {
+      "title": "CHÍNH SÁCH GIÁ",
+      "imageAlt": "Hội viên CITIGYM tập luyện với thiết bị sức mạnh"
+    },
+    "configurator": {
+      "eyebrow": "Chọn gói hội viên",
+      "title": "Xây dựng gói hội viên phù hợp với lịch tập của bạn",
+      "levelSelector": "Các hạng hội viên hiện có",
+      "planSelector": "Các thời hạn hội viên hiện có",
+      "recommended": "Đề xuất",
+      "imageAlt": "Gói hội viên {name} tại CITIGYM"
+    },
+    "pricing": {
+      "duration": "Thời hạn",
+      "durationUnit": "Tháng",
+      "durationValue": "{months} tháng",
+      "total": "Tổng chi phí",
+      "monthlyEstimate": "Ước tính mỗi tháng",
+      "dailyEstimate": "Ước tính mỗi ngày",
+      "unavailable": "Thông tin giá đang được cập nhật."
+    },
+    "description": {
+      "title": "Thông tin về {name}"
+    },
+    "benefits": {
+      "title": "Quyền lợi của {name}",
+      "unavailable": "Thông tin quyền lợi đang được cập nhật.",
+      "details": "Xem chi tiết"
+    },
+    "comparison": {
+      "expand": "So sánh các hạng hội viên",
+      "collapse": "Thu gọn so sánh",
+      "title": "So sánh các hạng hội viên",
+      "description": "Xem những quyền lợi được bao gồm trong các hạng hội viên đang công khai.",
+      "differencesOnly": "Chỉ hiển thị điểm khác biệt",
+      "selectedLevel": "Hạng hội viên đã chọn",
+      "compareWith": "So sánh với",
+      "included": "Có bao gồm",
+      "notIncluded": "Không bao gồm",
+      "noDifferences": "Không có quyền lợi khác biệt phù hợp với lựa chọn này.",
+      "benefitColumn": "Quyền lợi",
+      "tableCaption": "Bảng so sánh quyền lợi hội viên"
+    },
+    "actions": {
+      "retry": "Thử lại"
+    },
+    "error": {
+      "title": "Không thể tải thông tin hội viên",
+      "description": "Danh mục hội viên hiện tạm thời không khả dụng. Vui lòng thử lại."
+    },
+    "empty": {
+      "title": "Gói hội viên đang được cập nhật",
+      "description": "Hiện chưa có hạng hội viên công khai nào."
+    },
+    "registrationUnavailable": {
+      "title": "Tạm thời không thể đăng ký tham quan",
+      "description": "Thông tin hội viên vẫn khả dụng. Vui lòng thử tải lại danh sách câu lạc bộ."
+    }
+  },
+  "news": {
+    "seo": {
+      "catalogueTitle": "Tin tức | CITIGYM",
+      "catalogueDescription": "Khám phá kiến thức tập luyện, câu chuyện hội viên và những cập nhật mới từ CITIGYM."
+    },
+    "banner": {
+      "title": "TIN TỨC",
+      "imageAlt": "Không gian tập luyện và tin tức thể thao tại CITIGYM"
+    },
+    "toolbar": {
+      "all": "Tất cả",
+      "categoriesLabel": "Danh mục tin tức",
+      "searchLabel": "Tìm kiếm tin tức",
+      "searchPlaceholder": "Tìm kiếm bài viết",
+      "searchButton": "Tìm kiếm",
+      "clearSearch": "Xóa nội dung tìm kiếm"
+    },
+    "results": {
+      "title": "Tin mới nhất",
+      "total": "{count} bài viết",
+      "search": "{count} kết quả cho “{search}”",
+      "category": "{count} bài viết trong {category}",
+      "searchInCategory": "{count} kết quả cho “{search}” trong {category}"
+    },
+    "cards": {
+      "dateUnavailable": "Đang cập nhật ngày đăng",
+      "imageUnavailable": "Hình ảnh đang cập nhật"
+    },
+    "pagination": {
+      "label": "Các trang tin tức",
+      "previous": "Trang trước",
+      "next": "Trang sau",
+      "page": "Đi đến trang {page}"
+    },
+    "states": {
+      "categoriesUnavailable": "Danh mục tin tức tạm thời chưa tải được. Tất cả bài viết công khai vẫn được hiển thị bên dưới.",
+      "errorTitle": "Không thể tải tin tức",
+      "errorDescription": "Danh sách tin tức đang tạm thời gián đoạn. Vui lòng thử lại.",
+      "noPostsTitle": "Tin tức đang được cập nhật",
+      "noPostsDescription": "Hiện chưa có bài viết công khai.",
+      "noResultsTitle": "Không tìm thấy bài viết phù hợp",
+      "noResultsDescription": "Hãy thử từ khóa khác hoặc xóa các bộ lọc hiện tại."
+    },
+    "actions": {
+      "retry": "Thử lại",
+      "clearFilters": "Xóa bộ lọc"
+    },
+    "detail": {
+      "bannerAlt": "Ảnh bìa bài viết {title}",
+      "otherNews": "Tin tức khác",
+      "noRelatedPosts": "Hiện chưa có bài viết liên quan.",
+      "contentUnavailableTitle": "Nội dung đầy đủ đang được cập nhật",
+      "contentUnavailableDescription": "Chi tiết bài viết hiện chưa sẵn sàng. Bạn vẫn có thể xem các tin tức liên quan bên dưới.",
+      "fallbackNotice": "Nội dung tiếng Việt chưa sẵn sàng nên phiên bản tiếng Anh được hiển thị bên dưới."
+    },
+    "registrationUnavailable": {
+      "title": "Đăng ký tham quan đang tạm thời gián đoạn",
+      "description": "Bài viết vẫn có thể xem bình thường. Vui lòng tải lại để thử tải danh sách câu lạc bộ."
+    }
+  },
   "privacyPolicy": {
     "title": "CHÍNH SÁCH BẢO MẬT",
     "intro": "CITIGYM tôn trọng quyền riêng tư và cam kết bảo vệ thông tin cá nhân do khách hàng cung cấp.",

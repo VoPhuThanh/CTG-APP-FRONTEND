@@ -16,7 +16,9 @@ type HomeServicesSectionProps = {
 const SEE_MORE_IMAGE_URL = '/images/services-see-more.jpg';
 
 function getServiceHref(service: PublicService) {
-  return service.slug ? `/services/${service.slug}` : '/services';
+  return service.slug
+    ? `/services?service=${encodeURIComponent(service.slug)}`
+    : '/services';
 }
 
 function ServiceImage({

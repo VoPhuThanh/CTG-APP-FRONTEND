@@ -47,7 +47,7 @@ const primaryLinks: FooterLink[] = [
 
 const secondaryLinks: FooterLink[] = [
   {
-    href: '/posts',
+    href: '/news',
     labelKey: 'posts',
   },
   {

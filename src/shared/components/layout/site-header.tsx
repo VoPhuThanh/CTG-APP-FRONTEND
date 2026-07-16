@@ -23,7 +23,7 @@ const navigationItems = [
     labelKey: 'memberships',
   },
   {
-    href: '/posts',
+    href: '/news',
     labelKey: 'posts',
   },
 ] as const;
