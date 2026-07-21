@@ -1,7 +1,5 @@
 'use client';
 
-import Image from 'next/image';
-
 import type { Locale } from '@/i18n/routing';
 import { CLUB_FACILITIES_SECTION_COPY } from '@/modules/clubs/data/club-facilities-section.data';
 import { CarouselArrows } from '@/shared/components/carousel/carousel-arrows';
@@ -14,6 +12,11 @@ import {
   getLocalizedName,
 } from '@/shared/utils/localized-field';
 import type { PublicClubFacility } from '@/modules/clubs/types/club.types';
+import { PublicMediaImage } from '@/shared/components/media/public-media-image';
+import {
+  getPublicMediaSource,
+  getLocalizedAssetAlt,
+} from '@/shared/utils/public-media-asset';
 
 type ClubFacilitiesSectionProps = {
   facilities: PublicClubFacility[];
@@ -30,14 +33,18 @@ function FacilityCard({
   const name = getLocalizedName(facility, locale);
   const description = getLocalizedDescription(facility, locale);
 
+  const managedImageSrc = getPublicMediaSource(facility.coverImageAsset);
+
+  const imageAlt = getLocalizedAssetAlt(facility.coverImageAsset, locale, name);
+
   return (
     <article className="h-full">
       <div className="relative aspect-3/4 overflow-hidden bg-slate-200">
-        {facility.coverImageUrl ? (
-          <Image
-            src={facility.coverImageUrl}
-            alt={name}
-            fill
+        {managedImageSrc ? (
+          <PublicMediaImage
+            asset={facility.coverImageAsset}
+            locale={locale}
+            fallbackAlt={imageAlt}
             sizes="(min-width: 900px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-500 hover:scale-105"
           />
@@ -46,13 +53,13 @@ function FacilityCard({
         )}
       </div>
 
-      <h3 className="mt-5 text-lg font-extrabold uppercase leading-6 text-red-700">
+      <h3 className="mt-5 text-lg leading-6 font-extrabold text-red-700 uppercase">
         {name}
       </h3>
 
-      {description && (
+      {description ? (
         <p className="mt-3 text-base leading-6 text-slate-600">{description}</p>
-      )}
+      ) : null}
     </article>
   );
 }

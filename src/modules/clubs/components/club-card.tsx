@@ -1,13 +1,16 @@
 import { MapPin, Phone } from 'lucide-react';
-import Image from 'next/image';
-
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import type { PublicClub } from '@/modules/clubs/types/club.types';
+import { PublicMediaImage } from '@/shared/components/media/public-media-image';
 import {
   getLocalizedAddress,
   getLocalizedName,
 } from '@/shared/utils/localized-field';
+import {
+  getLocalizedAssetAlt,
+  getPublicMediaSource,
+} from '@/shared/utils/public-media-asset';
 
 type ClubCardProps = {
   club: PublicClub;
@@ -20,14 +23,18 @@ export function ClubCard({ club, locale }: Readonly<ClubCardProps>) {
   const primaryPhoneNumber = club.phoneNumbers[0];
   const href = `/clubs/${club.slug}`;
 
+  const imageSrc = getPublicMediaSource(club.coverImageAsset);
+
+  const imageAlt = getLocalizedAssetAlt(club.coverImageAsset, locale, name);
+
   return (
     <article className="overflow-hidden border border-slate-200 bg-white">
       <div className="group relative aspect-4/3 overflow-hidden bg-slate-200">
-        {club.coverImageUrl ? (
-          <Image
-            src={club.coverImageUrl}
-            alt={name}
-            fill
+        {imageSrc ? (
+          <PublicMediaImage
+            asset={club.coverImageAsset}
+            locale={locale}
+            fallbackAlt={imageAlt}
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
             className="object-cover transition duration-500 group-hover:scale-105"
           />
@@ -54,7 +61,7 @@ export function ClubCard({ club, locale }: Readonly<ClubCardProps>) {
           <h3>
             <Link
               href={href}
-              className="text-lg font-extrabold uppercase text-red-700 transition-colors hover:text-red-900"
+              className="text-lg font-extrabold text-red-700 uppercase transition-colors hover:text-red-900"
             >
               {name}
             </Link>
@@ -70,7 +77,7 @@ export function ClubCard({ club, locale }: Readonly<ClubCardProps>) {
             <p className="text-base leading-6">{address}</p>
           </div>
 
-          {primaryPhoneNumber && (
+          {primaryPhoneNumber ? (
             <div className="mt-3 flex items-center gap-3">
               <Phone
                 aria-hidden="true"
@@ -85,7 +92,7 @@ export function ClubCard({ club, locale }: Readonly<ClubCardProps>) {
                 {primaryPhoneNumber}
               </a>
             </div>
-          )}
+          ) : null}
         </div>
       </div>
     </article>

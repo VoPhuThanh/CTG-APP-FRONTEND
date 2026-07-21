@@ -70,7 +70,8 @@ export default async function ClubDetailPage({
 
       <MainPageBanner
         page="clubs"
-        imageSrc={club.coverImageUrl}
+        imageAsset={club.coverImageAsset}
+        locale={locale}
         imageAlt={t('detail.bannerAlt', {
           clubName,
         })}
@@ -89,8 +90,9 @@ export default async function ClubDetailPage({
 
       <ClubImageGallery
         clubName={clubName}
-        coverImageUrl={club.coverImageUrl}
-        galleryImageUrls={club.galleryImageUrls}
+        locale={locale}
+        coverImageAsset={club.coverImageAsset}
+        galleryMedia={club.galleryMedia}
         openImageLabel={t('detail.openGalleryImage')}
         closeLabel={t('detail.closeGallery')}
       />
