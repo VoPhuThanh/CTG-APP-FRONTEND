@@ -14,7 +14,6 @@ import type {
   PublicServiceVariantDetail,
   PublicServiceVariantSkillLevel,
 } from '@/modules/services/types/service.types';
-import { getRenderableServiceImageSource } from '@/modules/services/utils/service-image';
 import { ClubTourRegistrationSection } from '@/shared/components/forms/club-tour-registration-section';
 import { DetailPageHeading } from '@/shared/components/pages/detail-page-heading';
 import { MainPageBanner } from '@/shared/components/pages/main-page-banner';
@@ -74,10 +73,9 @@ export default async function ServiceVariantDetailPage({
   const serviceName = getLocalizedName(variant.service, locale);
   const shortDescription = getLocalizedShortDescription(variant, locale);
   const longDescription = getLocalizedDescription(variant, locale);
-  const bannerImageSrc =
-    getRenderableServiceImageSource(variant.bannerImageUrl) ??
-    getRenderableServiceImageSource(variant.imageUrl);
-  const modelImageSrc = getRenderableServiceImageSource(variant.modelImageUrl);
+  const bannerImageAsset = variant.bannerImageAsset
+    ? variant.bannerImageAsset
+    : variant.imageAsset;
   const clubNames = variant.clubs.map((club) => getLocalizedName(club, locale));
   const availableClubs =
     clubNames.length === 0
@@ -154,8 +152,11 @@ export default async function ServiceVariantDetailPage({
         page="services"
         title={variantName}
         titleAs="p"
-        imageSrc={bannerImageSrc}
-        imageAlt={t('detail.bannerAlt', { variantName })}
+        imageAsset={bannerImageAsset}
+        locale={locale}
+        imageAlt={t('detail.bannerAlt', {
+          variantName,
+        })}
         size="detail"
         priority
       />
@@ -163,8 +164,11 @@ export default async function ServiceVariantDetailPage({
       <ServiceVariantIntroduction
         name={variantName}
         description={shortDescription}
-        modelImageSrc={modelImageSrc}
-        modelImageAlt={t('detail.modelAlt', { variantName })}
+        locale={locale}
+        modelImageAsset={variant.modelImageAsset}
+        modelImageAlt={t('detail.modelAlt', {
+          variantName,
+        })}
       />
 
       <ServiceVariantFacts

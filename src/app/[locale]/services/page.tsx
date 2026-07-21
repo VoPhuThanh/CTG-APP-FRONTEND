@@ -1,16 +1,11 @@
 import { getTranslations } from 'next-intl/server';
 
 import type { Locale } from '@/i18n/routing';
+import { getPageBanner } from '@/modules/banners/api/banner.api';
 import { getPublicClubs } from '@/modules/clubs/api/club.api';
-import {
-  getPublicServices,
-  getPublicServiceVariants,
-} from '@/modules/services/api/service.api';
+import { getPublicServices } from '@/modules/services/api/service.api';
 import { ServicePageContent } from '@/modules/services/components/service-page-content';
-import type {
-  PaginatedPublicServiceVariants,
-  PublicService,
-} from '@/modules/services/types/service.types';
+import type { PublicService } from '@/modules/services/types/service.types';
 import { ClubTourRegistrationSection } from '@/shared/components/forms/club-tour-registration-section';
 import { MainPageBanner } from '@/shared/components/pages/main-page-banner';
 import { getLocalizedName } from '@/shared/utils/localized-field';
@@ -35,34 +30,21 @@ export default async function ServicesPage({
 }: Readonly<ServicesPageProps>) {
   const [{ locale }, query] = await Promise.all([params, searchParams]);
 
-  const [t, tRegistration, clubs, servicesResult] = await Promise.all([
+  const [t, tRegistration, clubs, servicesResult, banner] = await Promise.all([
     getTranslations({ locale, namespace: 'services' }),
     getTranslations({ locale, namespace: 'clubs.registration' }),
-    getPublicClubs(),
+    getPublicClubs().catch(() => []),
     getPublicServices()
       .then<ServicesResult>((data) => ({ data, hasError: false }))
       .catch<ServicesResult>(() => ({ data: [], hasError: true })),
+    getPageBanner('services'),
   ]);
 
   const requestedSlug =
     typeof query.service === 'string' ? query.service : undefined;
-  const selectedService =
-    servicesResult.data.find((service) => service.slug === requestedSlug) ??
-    servicesResult.data[0];
-
-  let initialVariants: PaginatedPublicServiceVariants | null = null;
-  let initialVariantsError = false;
-
-  if (selectedService) {
-    try {
-      initialVariants = await getPublicServiceVariants(selectedService.slug, {
-        page: 1,
-        limit: 9,
-      });
-    } catch {
-      initialVariantsError = true;
-    }
-  }
+  const initialSelectedSlug =
+    servicesResult.data.find((service) => service.slug === requestedSlug)
+      ?.slug ?? '';
 
   const clubTourOptions = clubs.map((club) => ({
     id: club.id,
@@ -73,6 +55,9 @@ export default async function ServicesPage({
     <main>
       <MainPageBanner
         page="services"
+        imageAsset={banner?.imageAsset ?? null}
+        mobileImageAsset={banner?.mobileImageAsset ?? null}
+        locale={locale}
         title={t('banner.title')}
         imageAlt={t('banner.imageAlt')}
         priority
@@ -80,10 +65,8 @@ export default async function ServicesPage({
 
       <ServicePageContent
         initialServices={servicesResult.data}
-        initialSelectedSlug={selectedService?.slug ?? ''}
-        initialVariants={initialVariants}
+        initialSelectedSlug={initialSelectedSlug}
         initialServicesError={servicesResult.hasError}
-        initialVariantsError={initialVariantsError}
         locale={locale}
       />
 
