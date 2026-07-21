@@ -17,8 +17,6 @@ import {
   selectMembershipPlan,
 } from '@/modules/memberships/utils/membership-page-state';
 import { sortMembershipLevels } from '@/modules/memberships/utils/membership-selection';
-import { ClubTourRegistrationSection } from '@/shared/components/forms/club-tour-registration-section';
-import { getLocalizedName } from '@/shared/utils/localized-field';
 
 const COMPARISON_ID = 'membership-comparison';
 
@@ -31,13 +29,10 @@ type MembershipPageContentProps = {
 
 export function MembershipPageContent({
   initialLevels,
-  clubs,
   hasMembershipError,
-  hasClubsError,
 }: Readonly<MembershipPageContentProps>) {
   const locale = useLocale() as Locale;
   const t = useTranslations('memberships');
-  const tRegistration = useTranslations('clubs.registration');
   const levels = useMemo(
     () => sortMembershipLevels(initialLevels),
     [initialLevels],
@@ -55,50 +50,6 @@ export function MembershipPageContent({
   function handleSelectPlan(planId: string) {
     setSelection((current) => selectMembershipPlan(levels, current, planId));
   }
-
-  const clubOptions = clubs.map((club) => ({
-    id: club.id,
-    label: getLocalizedName(club, locale),
-  }));
-  const registrationSection = hasClubsError ? (
-    <section className="bg-slate-950 px-5 py-12 text-white sm:px-8">
-      <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 text-center">
-        <AlertCircle aria-hidden="true" className="size-8 text-red-400" />
-        <h2 className="text-xl font-black uppercase">
-          {t('registrationUnavailable.title')}
-        </h2>
-        <p className="text-white/70">
-          {t('registrationUnavailable.description')}
-        </p>
-        <button
-          type="button"
-          onClick={() => window.location.reload()}
-          className="mt-2 inline-flex min-h-11 items-center gap-2 bg-red-700 px-5 py-3 font-extrabold uppercase hover:bg-red-800"
-        >
-          <RefreshCw aria-hidden="true" className="size-4" />
-          {t('actions.retry')}
-        </button>
-      </div>
-    </section>
-  ) : (
-    <ClubTourRegistrationSection
-      clubs={clubOptions}
-      interestedMembershipLevelId={selectedLevel?.id}
-      title={tRegistration('title')}
-      fullNamePlaceholder={tRegistration('fullNamePlaceholder')}
-      phonePlaceholder={tRegistration('phonePlaceholder')}
-      clubPlaceholder={tRegistration('clubPlaceholder')}
-      callTimePlaceholder={tRegistration('callTimePlaceholder')}
-      privacyConsentBefore={tRegistration('privacyConsentBefore')}
-      privacyPolicyLabel={tRegistration('privacyPolicyLabel')}
-      privacyConsentAfter={tRegistration('privacyConsentAfter')}
-      promotionConsentLabel={tRegistration('promotionConsentLabel')}
-      submitLabel={tRegistration('submit')}
-      submittingLabel={tRegistration('submitting')}
-      successMessage={tRegistration('success')}
-      errorMessage={tRegistration('error')}
-    />
-  );
 
   if (hasMembershipError) {
     return (
@@ -123,8 +74,6 @@ export function MembershipPageContent({
             </button>
           </div>
         </section>
-
-        {registrationSection}
       </>
     );
   }
@@ -140,8 +89,6 @@ export function MembershipPageContent({
             <p className="mt-4 leading-7">{t('empty.description')}</p>
           </div>
         </section>
-
-        {registrationSection}
       </>
     );
   }
@@ -189,8 +136,6 @@ export function MembershipPageContent({
           tableCaption: t('comparison.tableCaption'),
         }}
       />
-
-      {registrationSection}
     </>
   );
 }

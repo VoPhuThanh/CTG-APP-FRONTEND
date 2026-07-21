@@ -33,7 +33,7 @@ export function MembershipLevelSelector({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onSelect(level.id)}
-            className={`group min-h-11 w-full px-1 py-2 text-center text-[0.8rem] leading-4 font-extrabold break-words uppercase transition sm:px-2 sm:text-sm sm:leading-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${
+            className={`group min-h-14 w-full px-2 py-3 text-center text-sm leading-5 font-extrabold break-words uppercase transition sm:min-h-16 sm:px-3 sm:text-base sm:leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${
               isSelected ? 'text-red-700' : 'text-slate-700 hover:text-red-700'
             }`}
           >

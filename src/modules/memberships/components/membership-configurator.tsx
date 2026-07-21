@@ -81,8 +81,8 @@ export function MembershipConfigurator({
           className="pointer-events-none absolute inset-y-0 right-0 -z-20 w-3/5 opacity-60 [background:linear-gradient(135deg,transparent_0_35%,rgb(248_250_252)_35%_42%,transparent_42%_55%,rgb(248_250_252)_55%_62%,transparent_62%)]"
         />
 
-        <div className="mx-auto max-w-6xl">
-          <div className="relative grid items-start gap-x-9 gap-y-7 lg:grid-cols-[17rem_minmax(19rem,22rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+        <div className="mx-auto max-w-7xl">
+          <div className="relative grid items-start gap-x-10 gap-y-9 lg:grid-cols-[22rem_minmax(21rem,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
             <div className="relative z-10 lg:col-span-2 lg:col-start-1 lg:row-start-1">
               <MembershipLevelSelector
                 levels={levels}
@@ -99,7 +99,7 @@ export function MembershipConfigurator({
                 alt=""
                 fill
                 sizes="(max-width: 1023px) 100vw, 34vw"
-                className="object-contain object-center lg:object-right lg:object-bottom"
+                className="object-contain object-center lg:object-right"
               />
             </div>
 
