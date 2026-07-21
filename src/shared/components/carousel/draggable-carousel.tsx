@@ -6,6 +6,9 @@ import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/shared/lib/utils';
 
 const SWIPE_THRESHOLD = 80;
+const SLIDE_DURATION = 0.8;
+const RETURN_DURATION = 0.45;
+const SLIDE_EASE = [0.4, 0, 0.2, 1] as const;
 
 type WrappedCarouselItem<T> = {
   item: T;
@@ -70,12 +73,14 @@ export function DraggableCarousel<T>({
   const x = useMotionValue(0);
 
   const [containerWidth, setContainerWidth] = useState(0);
-  const [isSnappingWithoutAnimation, setIsSnappingWithoutAnimation] =
-    useState(false);
-
   const hasLoop = items.length > 1;
   const wrappedItems = useMemo(() => buildWrappedItems(items), [items]);
   const visualIndex = hasLoop ? activeIndex + 1 : activeIndex;
+  const visualIndexRef = useRef(visualIndex);
+
+  useEffect(() => {
+    visualIndexRef.current = visualIndex;
+  }, [visualIndex]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -83,7 +88,10 @@ export function DraggableCarousel<T>({
     if (!container) return;
 
     const observer = new ResizeObserver(([entry]) => {
-      setContainerWidth(entry.contentRect.width);
+      const nextWidth = entry.contentRect.width;
+
+      x.set(-visualIndexRef.current * nextWidth);
+      setContainerWidth(nextWidth);
     });
 
     observer.observe(container);
@@ -91,18 +99,18 @@ export function DraggableCarousel<T>({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [x]);
 
   useEffect(() => {
     if (!containerWidth) return;
 
     const controls = animate(x, -visualIndex * containerWidth, {
-      duration: isSnappingWithoutAnimation ? 0 : 1,
-      ease: [0.22, 1, 0.36, 1],
+      duration: SLIDE_DURATION,
+      ease: SLIDE_EASE,
     });
 
     return controls.stop;
-  }, [containerWidth, isSnappingWithoutAnimation, visualIndex, x]);
+  }, [containerWidth, visualIndex, x]);
 
   if (items.length === 0) {
     return null;
@@ -112,22 +120,33 @@ export function DraggableCarousel<T>({
     if (!containerWidth) return;
 
     const nextVisualIndex = hasLoop ? realIndex + 1 : realIndex;
+    const nextX = -nextVisualIndex * containerWidth;
 
-    setIsSnappingWithoutAnimation(true);
+    // Teleport from the clone to its identical real slide before changing
+    // activeIndex. Because both slides look identical, this is invisible.
+    x.stop();
+    x.set(nextX);
+
     onSelect(realIndex);
-
-    requestAnimationFrame(() => {
-      x.set(-nextVisualIndex * containerWidth);
-      setIsSnappingWithoutAnimation(false);
-    });
   }
 
   function animateToCloneAndSnap(cloneVisualIndex: number, realIndex: number) {
     if (!containerWidth) return;
 
-    const controls = animate(x, -cloneVisualIndex * containerWidth, {
-      duration: 1,
-      ease: [0.22, 1, 0.36, 1],
+    const cloneX = -cloneVisualIndex * containerWidth;
+    const remainingDistance = Math.abs(x.get() - cloneX);
+
+    if (remainingDistance < 2) {
+      snapToRealIndex(realIndex);
+      return;
+    }
+
+    const controls = animate(x, cloneX, {
+      duration: Math.min(
+        SLIDE_DURATION,
+        (remainingDistance / containerWidth) * SLIDE_DURATION,
+      ),
+      ease: SLIDE_EASE,
     });
 
     controls.then(() => {
@@ -143,11 +162,14 @@ export function DraggableCarousel<T>({
       <motion.div
         drag={hasLoop ? 'x' : false}
         dragConstraints={{
-          left: -visualIndex * containerWidth,
-          right: -visualIndex * containerWidth,
+          left: -(visualIndex + 1) * containerWidth,
+          right: -(visualIndex - 1) * containerWidth,
         }}
-        dragElastic={0.8}
-        style={{ x }}
+        dragElastic={0}
+        dragMomentum={false}
+        // Keep the clone track hidden until its measured initial offset is
+        // available, otherwise the prepended last slide flashes on first paint.
+        style={{ x, opacity: containerWidth ? 1 : 0 }}
         onDragEnd={(_, info) => {
           if (!containerWidth) return;
 
@@ -172,8 +194,8 @@ export function DraggableCarousel<T>({
           }
 
           animate(x, -visualIndex * containerWidth, {
-            duration: 0.35,
-            ease: [0.22, 1, 0.36, 1],
+            duration: RETURN_DURATION,
+            ease: SLIDE_EASE,
           });
         }}
         className={cn(

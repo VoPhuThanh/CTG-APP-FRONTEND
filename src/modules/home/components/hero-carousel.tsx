@@ -1,14 +1,17 @@
 'use client';
 
-import Image from 'next/image';
-
 import type { Locale } from '@/i18n/routing';
 import type { PublicBanner } from '@/modules/banners/types/banner.types';
 import { CarouselArrows } from '@/shared/components/carousel/carousel-arrows';
 import { CarouselDots } from '@/shared/components/carousel/carousel-dots';
 import { DraggableCarousel } from '@/shared/components/carousel/draggable-carousel';
+import { PublicMediaImage } from '@/shared/components/media/public-media-image';
 import { useCarousel } from '@/shared/hooks/use-carousel';
-import { getLocalizedBannerLink } from '@/shared/utils/localized-field';
+import {
+  getLocalizedBannerLink,
+  getLocalizedBannerTitle,
+} from '@/shared/utils/localized-field';
+import { getPublicMediaSource } from '@/shared/utils/public-media-asset';
 
 type HeroCarouselProps = {
   banners: PublicBanner[];
@@ -36,17 +39,49 @@ function BannerSlide({
   priority: boolean;
 }>) {
   const link = getLocalizedBannerLink(banner, locale);
+  const fallbackAlt = getLocalizedBannerTitle(banner, locale);
+  const desktopSource = getPublicMediaSource(banner.imageAsset);
+  const dedicatedMobileSource = getPublicMediaSource(banner.mobileImageAsset);
+  const hasDedicatedMobileImage = Boolean(
+    dedicatedMobileSource && dedicatedMobileSource !== desktopSource,
+  );
 
   const content = (
-    <Image
-      src={banner.imageUrl}
-      alt=""
-      fill
-      priority={priority}
-      sizes="100vw"
-      className="object-cover"
-      draggable={false}
-    />
+    <div className="relative h-full w-full bg-slate-950">
+      {desktopSource ? (
+        <div
+          className={
+            hasDedicatedMobileImage
+              ? 'absolute inset-0 hidden sm:block'
+              : 'relative h-full w-full'
+          }
+        >
+          <PublicMediaImage
+            asset={banner.imageAsset}
+            locale={locale}
+            fallbackAlt={fallbackAlt}
+            priority={priority}
+            draggable={false}
+            sizes="100vw"
+            className="absolute inset-0 size-full object-cover"
+          />
+        </div>
+      ) : null}
+
+      {hasDedicatedMobileImage ? (
+        <div className="absolute inset-0 sm:hidden">
+          <PublicMediaImage
+            asset={banner.mobileImageAsset}
+            locale={locale}
+            fallbackAlt={fallbackAlt}
+            priority={priority}
+            draggable={false}
+            sizes="100vw"
+            className="absolute inset-0 size-full object-cover"
+          />
+        </div>
+      ) : null}
+    </div>
   );
 
   if (!link) {
@@ -72,29 +107,36 @@ export function HeroCarousel({ banners, locale }: Readonly<HeroCarouselProps>) {
 
   return (
     <section className="relative bg-white">
-      <DraggableCarousel
-        items={banners}
-        activeIndex={activeIndex}
-        onSelect={goToIndex}
-        onNext={goToNext}
-        onPrevious={goToPrevious}
-        className="aspect-4/3 min-h-70 w-full bg-slate-950 sm:aspect-16/8 sm:min-h-90 xl:aspect-1920/760 xl:max-h-[calc(100vh-76px)]"
-        renderItem={(banner, index) => (
-          <BannerSlide banner={banner} locale={locale} priority={index === 0} />
+      <div className="relative">
+        <DraggableCarousel
+          items={banners}
+          activeIndex={activeIndex}
+          onSelect={goToIndex}
+          onNext={goToNext}
+          onPrevious={goToPrevious}
+          className="aspect-[375/440] min-h-90 w-full bg-slate-950 sm:aspect-[1905/834] sm:min-h-110 xl:aspect-[1905/834] xl:max-h-[calc(100vh-60px)]"
+          renderItem={(banner, index) => (
+            <BannerSlide
+              banner={banner}
+              locale={locale}
+              priority={index === 0}
+            />
+          )}
+        />
+
+        {canNavigate && (
+          <CarouselArrows onPrevious={goToPrevious} onNext={goToNext} />
         )}
-      />
+      </div>
 
       {canNavigate && (
-        <>
-          <CarouselArrows onPrevious={goToPrevious} onNext={goToNext} />
-
+        <div className="flex h-12 items-center justify-center bg-white">
           <CarouselDots
             count={banners.length}
             activeIndex={activeIndex}
             onSelect={goToIndex}
-            className="absolute bottom-5 left-1/2 z-30 -translate-x-1/2"
           />
-        </>
+        </div>
       )}
     </section>
   );

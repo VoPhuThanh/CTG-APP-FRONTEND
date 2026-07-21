@@ -13,7 +13,7 @@ function getLocalizedRequiredString(
   return viValue ?? enValue ?? '';
 }
 
-function getLocalizedOptionalString(
+export function getLocalizedOptionalString(
   locale: Locale,
   enValue?: string | null,
   viValue?: string | null,
@@ -100,21 +100,6 @@ export function getLocalizedShortDescription(
   );
 }
 
-type LocalizedContentUrlEntity = {
-  contentUrlEn?: string | null;
-  contentUrlVi?: string | null;
-};
-
-export function getLocalizedContentUrl(
-  entity: LocalizedContentUrlEntity,
-  locale: Locale,
-): string | null {
-  return getLocalizedOptionalString(
-    locale,
-    entity.contentUrlEn,
-    entity.contentUrlVi,
-  );
-}
 type LocalizedAddressEntity = {
   addressEn?: string | null;
   addressVi?: string | null;

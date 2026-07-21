@@ -1,19 +1,18 @@
 'use client';
 
-import Image from 'next/image';
-
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import type { PublicPost } from '@/modules/posts/types/post.types';
 import { CarouselArrows } from '@/shared/components/carousel/carousel-arrows';
 import { CarouselDots } from '@/shared/components/carousel/carousel-dots';
 import { LoopingCardCarousel } from '@/shared/components/carousel/looping-card-carousel';
+import { PublicMediaImage } from '@/shared/components/media/public-media-image';
 import { useCarousel } from '@/shared/hooks/use-carousel';
 import {
-  getLocalizedContentUrl,
   getLocalizedShortDescription,
   getLocalizedTitle,
 } from '@/shared/utils/localized-field';
+import { getPublicMediaSource } from '@/shared/utils/public-media-asset';
 
 const DESCRIPTION_LIMIT = 115;
 
@@ -60,7 +59,7 @@ function PostCard({
   const description = getLocalizedShortDescription(post, locale);
   const readableDescription = getReadableDescription(description);
   const href = getPostHref(post);
-  const contentUrl = getLocalizedContentUrl(post, locale);
+  const imageSource = getPublicMediaSource(post.coverImageAsset);
 
   return (
     <article className="h-full bg-white">
@@ -74,13 +73,13 @@ function PostCard({
         }}
         className="group relative block aspect-16/9 overflow-hidden bg-slate-200"
       >
-        {post.coverImageUrl ? (
-          <Image
-            src={post.coverImageUrl}
-            alt={title}
-            fill
+        {imageSource ? (
+          <PublicMediaImage
+            asset={post.coverImageAsset}
+            locale={locale}
+            fallbackAlt={title}
             sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
           <div className="absolute inset-0 bg-linear-to-br from-slate-800 to-red-950" />
@@ -112,10 +111,6 @@ function PostCard({
             </>
           )}
         </p>
-
-        {contentUrl && (
-          <span className="sr-only">Content source: {contentUrl}</span>
-        )}
       </div>
     </article>
   );

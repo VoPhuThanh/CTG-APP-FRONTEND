@@ -3,7 +3,9 @@ import Image from 'next/image';
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { PublicService } from '@/modules/services/types/service.types';
+import { PublicMediaImage } from '@/shared/components/media/public-media-image';
 import { getLocalizedName } from '@/shared/utils/localized-field';
+import { getPublicMediaSource } from '@/shared/utils/public-media-asset';
 
 type HomeServicesSectionProps = {
   services: PublicService[];
@@ -21,27 +23,6 @@ function getServiceHref(service: PublicService) {
     : '/services';
 }
 
-function ServiceImage({
-  src,
-  alt,
-}: Readonly<{ src: string | null; alt: string }>) {
-  if (!src) {
-    return (
-      <div className="absolute inset-0 bg-linear-to-br from-zinc-900 via-zinc-800 to-red-950" />
-    );
-  }
-
-  return (
-    <Image
-      src={src}
-      alt={alt}
-      fill
-      sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-      className="object-cover transition duration-500 group-hover:scale-105"
-    />
-  );
-}
-
 function ServiceCard({
   service,
   locale,
@@ -50,6 +31,7 @@ function ServiceCard({
   locale: Locale;
 }>) {
   const name = getLocalizedName(service, locale);
+  const imageSource = getPublicMediaSource(service.imageAsset);
 
   return (
     <Link
@@ -57,7 +39,17 @@ function ServiceCard({
       className="group relative block aspect-square overflow-hidden bg-zinc-900"
       aria-label={name}
     >
-      <ServiceImage src={service.imageUrl} alt={name} />
+      {imageSource ? (
+        <PublicMediaImage
+          asset={service.imageAsset}
+          locale={locale}
+          fallbackAlt={name}
+          sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div className="absolute inset-0 bg-linear-to-br from-zinc-900 via-zinc-800 to-red-950" />
+      )}
 
       <div className="absolute inset-0 bg-black/20 transition duration-300 group-hover:bg-red-900/70" />
 
