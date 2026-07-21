@@ -1,3 +1,5 @@
+import type { PublicMediaAsset } from '@/shared/types/public-media-asset.types';
+
 export type PublicPostCategory = {
   id: string;
   nameEn: string;
@@ -15,7 +17,7 @@ export type PublicPostCategorySummary = {
   isActive: boolean;
 };
 
-export type PublicPost = {
+export type PublicPostListItem = {
   id: string;
   titleEn: string;
   titleVi: string;
@@ -23,15 +25,24 @@ export type PublicPost = {
   category: PublicPostCategorySummary;
   shortDescriptionEn: string | null;
   shortDescriptionVi: string | null;
-  contentUrlEn: string | null;
-  contentUrlVi: string | null;
-  coverImageUrl: string | null;
+  coverImageAsset: PublicMediaAsset | null;
   publishedAt: string | null;
   isFeatured: boolean;
 };
 
+export type PublicPostDetail = PublicPostListItem & {
+  /** Compatibility aliases currently returned by the public detail DTO. */
+  contentHtmlEn: string | null;
+  contentHtmlVi: string | null;
+  /** Canonical render-ready fields with managed media URLs resolved. */
+  resolvedContentHtmlEn: string | null;
+  resolvedContentHtmlVi: string | null;
+};
+
+export type PublicPost = PublicPostListItem;
+
 export type PaginatedPublicPosts = {
-  data: PublicPost[];
+  data: PublicPostListItem[];
   meta: {
     page: number;
     limit: number;

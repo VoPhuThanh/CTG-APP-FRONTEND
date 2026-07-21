@@ -1,10 +1,9 @@
-import Image from 'next/image';
-
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import type { PublicPost } from '@/modules/posts/types/post.types';
 import { getLocalizedPostDate } from '@/modules/posts/utils/post-date';
-import { getRenderableImageSource } from '@/shared/utils/image-source';
+import { PublicMediaImage } from '@/shared/components/media/public-media-image';
+import { getPublicMediaSource } from '@/shared/utils/public-media-asset';
 import {
   getLocalizedName,
   getLocalizedShortDescription,
@@ -28,7 +27,7 @@ export function NewsPostCard({
   const description = getLocalizedShortDescription(post, locale);
   const category = getLocalizedName(post.category, locale);
   const date = getLocalizedPostDate(post.publishedAt, locale);
-  const imageSource = getRenderableImageSource(post.coverImageUrl);
+  const imageSource = getPublicMediaSource(post.coverImageAsset);
 
   return (
     <article className="h-full border border-slate-200 bg-white shadow-sm transition duration-300 motion-safe:hover:-translate-y-1 hover:border-red-200 hover:shadow-lg">
@@ -39,12 +38,12 @@ export function NewsPostCard({
       >
         <div className="relative min-h-36 overflow-hidden bg-slate-900 sm:aspect-16/10 sm:min-h-0">
           {imageSource ? (
-            <Image
-              src={imageSource}
-              alt={title}
-              fill
+            <PublicMediaImage
+              asset={post.coverImageAsset}
+              locale={locale}
+              fallbackAlt={title}
               sizes="(min-width: 1024px) 370px, (min-width: 640px) 50vw, 124px"
-              className="object-cover transition duration-500 motion-safe:group-hover:scale-105"
+              className="absolute inset-0 size-full object-cover transition duration-500 motion-safe:group-hover:scale-105"
             />
           ) : (
             <div className="absolute inset-0 grid place-items-center bg-linear-to-br from-slate-900 to-red-950 px-3 text-center text-xs font-bold text-white/75 uppercase">

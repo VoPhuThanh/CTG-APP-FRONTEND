@@ -1,10 +1,9 @@
-import Image from 'next/image';
-
 import { Link } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import type { PublicPost } from '@/modules/posts/types/post.types';
 import { getLocalizedPostDate } from '@/modules/posts/utils/post-date';
-import { getRenderableImageSource } from '@/shared/utils/image-source';
+import { PublicMediaImage } from '@/shared/components/media/public-media-image';
+import { getPublicMediaSource } from '@/shared/utils/public-media-asset';
 import { getLocalizedTitle } from '@/shared/utils/localized-field';
 
 type RelatedPostsProps = {
@@ -35,7 +34,7 @@ export function RelatedPosts({
           <div className="mt-5 divide-y divide-slate-200">
             {posts.map((post) => {
               const postTitle = getLocalizedTitle(post, locale);
-              const imageSource = getRenderableImageSource(post.coverImageUrl);
+              const imageSource = getPublicMediaSource(post.coverImageAsset);
               const date = getLocalizedPostDate(post.publishedAt, locale);
 
               return (
@@ -46,12 +45,11 @@ export function RelatedPosts({
                   >
                     <div className="relative aspect-4/3 overflow-hidden bg-slate-900">
                       {imageSource && (
-                        <Image
-                          src={imageSource}
-                          alt=""
-                          fill
+                        <PublicMediaImage
+                          asset={post.coverImageAsset}
+                          locale={locale}
                           sizes="88px"
-                          className="object-cover transition duration-300 motion-safe:group-hover:scale-105"
+                          className="absolute inset-0 size-full object-cover transition duration-300 motion-safe:group-hover:scale-105"
                         />
                       )}
                     </div>

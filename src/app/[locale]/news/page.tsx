@@ -3,6 +3,7 @@ import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 
 import type { Locale } from '@/i18n/routing';
+import { getPageBanner } from '@/modules/banners/api/banner.api';
 import { getPublicClubs } from '@/modules/clubs/api/club.api';
 import type { PublicClub } from '@/modules/clubs/types/club.types';
 import {
@@ -74,7 +75,7 @@ export default async function NewsPage({
 }: Readonly<NewsPageProps>) {
   const [{ locale }, rawQuery] = await Promise.all([params, searchParams]);
 
-  const [t, categoriesResult, clubsResult] = await Promise.all([
+  const [t, categoriesResult, clubsResult, banner] = await Promise.all([
     getTranslations({ locale, namespace: 'news' }),
     getPublicPostCategories()
       .then<CategoriesResult>((data) => ({ data, hasError: false }))
@@ -82,6 +83,7 @@ export default async function NewsPage({
     getPublicClubs()
       .then<ClubsResult>((data) => ({ data, hasError: false }))
       .catch<ClubsResult>(() => ({ data: [], hasError: true })),
+    getPageBanner('news'),
   ]);
 
   const rawCategory = getSingleSearchParam(rawQuery.category)?.trim();
@@ -152,6 +154,9 @@ export default async function NewsPage({
     <main>
       <MainPageBanner
         page="news"
+        imageAsset={banner?.imageAsset ?? null}
+        mobileImageAsset={banner?.mobileImageAsset ?? null}
+        locale={locale}
         title={t('banner.title')}
         imageAlt={t('banner.imageAlt')}
         priority

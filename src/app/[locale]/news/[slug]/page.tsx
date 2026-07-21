@@ -13,11 +13,14 @@ import {
 import { NewsRegistrationSection } from '@/modules/posts/components/news-registration-section';
 import { PostArticle } from '@/modules/posts/components/post-article';
 import { RelatedPosts } from '@/modules/posts/components/related-posts';
-import { loadLocalizedPostContent } from '@/modules/posts/server/post-content';
-import type { PublicPost } from '@/modules/posts/types/post.types';
+import { getLocalizedPostContent } from '@/modules/posts/server/post-content';
+import type { PublicPostDetail } from '@/modules/posts/types/post.types';
 import { MainPageBanner } from '@/shared/components/pages/main-page-banner';
 import { PublicApiError } from '@/shared/lib/public-api-client';
-import { getRenderableImageSource } from '@/shared/utils/image-source';
+import {
+  getLocalizedAssetAlt,
+  getPublicMediaSource,
+} from '@/shared/utils/public-media-asset';
 import {
   getLocalizedShortDescription,
   getLocalizedTitle,
@@ -35,7 +38,7 @@ type ClubsResult = {
   hasError: boolean;
 };
 
-const getPost = cache(async (slug: string): Promise<PublicPost> => {
+const getPost = cache(async (slug: string): Promise<PublicPostDetail> => {
   try {
     return await getPublicPostBySlug(slug);
   } catch (error) {
@@ -54,7 +57,12 @@ export async function generateMetadata({
   const post = await getPost(slug);
   const title = getLocalizedTitle(post, locale);
   const description = getLocalizedShortDescription(post, locale);
-  const coverImage = getRenderableImageSource(post.coverImageUrl);
+  const coverImage = getPublicMediaSource(post.coverImageAsset);
+  const coverImageAlt = getLocalizedAssetAlt(
+    post.coverImageAsset,
+    locale,
+    title,
+  );
 
   return {
     title,
@@ -64,7 +72,9 @@ export async function generateMetadata({
       description: description || undefined,
       type: 'article',
       publishedTime: post.publishedAt ?? undefined,
-      images: coverImage ? [{ url: coverImage, alt: title }] : undefined,
+      images: coverImage
+        ? [{ url: coverImage, alt: coverImageAlt }]
+        : undefined,
     },
   };
 }
@@ -81,33 +91,24 @@ export default async function NewsDetailPage({
       .catch<ClubsResult>(() => ({ data: [], hasError: true })),
   ]);
 
-  const [content, relatedPosts] = await Promise.all([
-    loadLocalizedPostContent({
-      contentUrlEn: post.contentUrlEn,
-      contentUrlVi: post.contentUrlVi,
-      locale,
-    }),
-    getPublicPosts({
-      page: 1,
-      limit: 7,
-      categorySlug: post.category.slug,
-    })
-      .then((response) =>
-        response.data
-          .filter((candidate) => candidate.id !== post.id)
-          .slice(0, 6),
-      )
-      .catch(() => []),
-  ]);
+  const content = getLocalizedPostContent(post, locale);
+  const relatedPosts = await getPublicPosts({
+    page: 1,
+    limit: 7,
+    categorySlug: post.category.slug,
+  })
+    .then((response) =>
+      response.data.filter((candidate) => candidate.id !== post.id).slice(0, 6),
+    )
+    .catch(() => []);
 
   const title = getLocalizedTitle(post, locale);
-  const coverImage = getRenderableImageSource(post.coverImageUrl);
-
   return (
     <main>
       <MainPageBanner
         page="news"
-        imageSrc={coverImage}
+        imageAsset={post.coverImageAsset}
+        locale={locale}
         imageAlt={t('detail.bannerAlt', { title })}
         priority
         size="detail"

@@ -1,16 +1,7 @@
-import { readFile, realpath, stat } from 'node:fs/promises';
-import path from 'node:path';
-
 import sanitizeHtml from 'sanitize-html';
 
-const CONTENT_URL_PREFIX = '/content/posts/';
-const CONTENT_DIRECTORY = path.join(
-  process.cwd(),
-  'public',
-  'content',
-  'posts',
-);
-const MAX_CONTENT_BYTES = 1024 * 1024;
+import type { Locale } from '@/i18n/routing';
+import type { PublicPostDetail } from '@/modules/posts/types/post.types';
 
 const ALLOWED_TAGS = [
   'h2',
@@ -39,36 +30,16 @@ const ALLOWED_TAGS = [
   'br',
 ];
 
-export type PostContentUnavailableReason =
-  | 'no_content'
-  | 'invalid_path'
-  | 'external_not_allowed'
-  | 'missing_file'
-  | 'file_too_large'
-  | 'read_error';
-
 export type LocalizedPostContent =
   | {
       status: 'available';
       html: string;
-      sourceUrl: string;
       contentLocale: 'en' | 'vi';
       isFallback: boolean;
     }
   | {
       status: 'unavailable';
-      reason: PostContentUnavailableReason;
-    };
-
-type LoadedPostContent =
-  | {
-      status: 'available';
-      html: string;
-      sourceUrl: string;
-    }
-  | {
-      status: 'unavailable';
-      reason: PostContentUnavailableReason;
+      reason: 'no_content';
     };
 
 function isExternalHref(href: string): boolean {
@@ -76,18 +47,37 @@ function isExternalHref(href: string): boolean {
 }
 
 function isSafeImageSource(source: string): boolean {
-  return (
-    (source.startsWith('/') && !source.startsWith('//')) ||
-    /^https:\/\//i.test(source)
-  );
+  if (source.startsWith('/') && !source.startsWith('//')) {
+    return true;
+  }
+
+  try {
+    const url = new URL(source);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
 }
 
+/**
+ * The backend owns canonical sanitization and managed-media resolution. This
+ * server-only pass is defense in depth and intentionally preserves the public
+ * HTML features supported by the article stylesheet.
+ */
 export function sanitizePostHtml(html: string): string {
   return sanitizeHtml(html, {
     allowedTags: ALLOWED_TAGS,
     allowedAttributes: {
       a: ['href', 'title', 'target', 'rel'],
-      img: ['src', 'alt', 'width', 'height', 'loading', 'decoding'],
+      img: [
+        'src',
+        'alt',
+        'width',
+        'height',
+        'loading',
+        'decoding',
+        'data-media-asset-id',
+      ],
       th: ['colspan', 'rowspan', 'scope'],
       td: ['colspan', 'rowspan'],
     },
@@ -135,151 +125,42 @@ export function sanitizePostHtml(html: string): string {
   });
 }
 
-function classifyContentUrl(
-  contentUrl: string,
-):
-  | { status: 'local'; pathname: string }
-  | { status: 'unavailable'; reason: PostContentUnavailableReason } {
-  const value = contentUrl.trim();
-
-  if (/^https?:\/\//i.test(value)) {
-    return { status: 'unavailable', reason: 'external_not_allowed' };
-  }
-
-  if (!value.startsWith('/') || value.includes('?') || value.includes('#')) {
-    return { status: 'unavailable', reason: 'invalid_path' };
-  }
-
-  let pathname: string;
-  try {
-    pathname = decodeURIComponent(value);
-  } catch {
-    return { status: 'unavailable', reason: 'invalid_path' };
-  }
-
-  if (
-    !pathname.startsWith(CONTENT_URL_PREFIX) ||
-    pathname.includes('\\') ||
-    !pathname.toLowerCase().endsWith('.html')
-  ) {
-    return { status: 'unavailable', reason: 'invalid_path' };
-  }
-
-  const relativePath = pathname.slice(CONTENT_URL_PREFIX.length);
-  const segments = relativePath.split('/');
-
-  if (
-    !relativePath ||
-    segments.some(
-      (segment) =>
-        !segment ||
-        segment === '.' ||
-        segment === '..' ||
-        !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(segment),
-    )
-  ) {
-    return { status: 'unavailable', reason: 'invalid_path' };
-  }
-
-  return { status: 'local', pathname: relativePath };
+function getResolvedHtml(
+  resolvedHtml: string | null,
+  compatibilityHtml: string | null,
+): string | null {
+  return resolvedHtml?.trim() || compatibilityHtml?.trim() || null;
 }
 
-async function loadPostContentUrl(
-  contentUrl: string,
-): Promise<LoadedPostContent> {
-  const classified = classifyContentUrl(contentUrl);
-  if (classified.status === 'unavailable') {
-    return classified;
-  }
-
-  const candidatePath = path.resolve(CONTENT_DIRECTORY, classified.pathname);
-  const directoryBoundary = `${path.resolve(CONTENT_DIRECTORY)}${path.sep}`;
-
-  if (!candidatePath.startsWith(directoryBoundary)) {
-    return { status: 'unavailable', reason: 'invalid_path' };
-  }
-
-  try {
-    const [realDirectory, realCandidate, fileStats] = await Promise.all([
-      realpath(CONTENT_DIRECTORY),
-      realpath(candidatePath),
-      stat(candidatePath),
-    ]);
-
-    if (!realCandidate.startsWith(`${realDirectory}${path.sep}`)) {
-      return { status: 'unavailable', reason: 'invalid_path' };
-    }
-
-    if (!fileStats.isFile()) {
-      return { status: 'unavailable', reason: 'missing_file' };
-    }
-
-    if (fileStats.size > MAX_CONTENT_BYTES) {
-      return { status: 'unavailable', reason: 'file_too_large' };
-    }
-
-    const html = await readFile(realCandidate, 'utf8');
-    return {
-      status: 'available',
-      html: sanitizePostHtml(html),
-      sourceUrl: contentUrl,
-    };
-  } catch (error) {
-    const code = (error as NodeJS.ErrnoException).code;
-    return {
-      status: 'unavailable',
-      reason: code === 'ENOENT' ? 'missing_file' : 'read_error',
-    };
-  }
-}
-
-export async function loadLocalizedPostContent({
-  contentUrlEn,
-  contentUrlVi,
-  locale,
-}: {
-  contentUrlEn: string | null;
-  contentUrlVi: string | null;
-  locale: string;
-}): Promise<LocalizedPostContent> {
+export function getLocalizedPostContent(
+  post: Pick<
+    PublicPostDetail,
+    | 'contentHtmlEn'
+    | 'contentHtmlVi'
+    | 'resolvedContentHtmlEn'
+    | 'resolvedContentHtmlVi'
+  >,
+  locale: Locale,
+): LocalizedPostContent {
   const requestedLocale: 'en' | 'vi' = locale === 'en' ? 'en' : 'vi';
-  const candidates: Array<{
-    locale: 'en' | 'vi';
-    contentUrl: string | null;
-  }> =
-    requestedLocale === 'en'
-      ? [
-          { locale: 'en', contentUrl: contentUrlEn },
-          { locale: 'vi', contentUrl: contentUrlVi },
-        ]
-      : [
-          { locale: 'vi', contentUrl: contentUrlVi },
-          { locale: 'en', contentUrl: contentUrlEn },
-        ];
+  const htmlByLocale = {
+    en: getResolvedHtml(post.resolvedContentHtmlEn, post.contentHtmlEn),
+    vi: getResolvedHtml(post.resolvedContentHtmlVi, post.contentHtmlVi),
+  };
+  const fallbackLocale = requestedLocale === 'en' ? 'vi' : 'en';
+  const contentLocale = htmlByLocale[requestedLocale]
+    ? requestedLocale
+    : fallbackLocale;
+  const html = htmlByLocale[contentLocale];
 
-  const usableCandidates = candidates.filter((candidate) =>
-    candidate.contentUrl?.trim(),
-  );
-
-  if (usableCandidates.length === 0) {
+  if (!html) {
     return { status: 'unavailable', reason: 'no_content' };
   }
 
-  let lastReason: PostContentUnavailableReason = 'no_content';
-
-  for (const candidate of usableCandidates) {
-    const result = await loadPostContentUrl(candidate.contentUrl!);
-
-    if (result.status === 'available') {
-      return {
-        ...result,
-        contentLocale: candidate.locale,
-        isFallback: candidate.locale !== requestedLocale,
-      };
-    }
-
-    lastReason = result.reason;
-  }
-
-  return { status: 'unavailable', reason: lastReason };
+  return {
+    status: 'available',
+    html: sanitizePostHtml(html),
+    contentLocale,
+    isFallback: contentLocale !== requestedLocale,
+  };
 }

@@ -84,9 +84,11 @@
       "imageAlt": "Hội viên CITIGYM tập luyện với thiết bị cardio"
     },
     "selector": {
-      "eyebrow": "Tập luyện theo cách của bạn",
-      "title": "Chọn dịch vụ phù hợp",
-      "description": "Chọn trải nghiệm tập luyện phù hợp với mục tiêu của bạn, sau đó khám phá các lựa chọn hiện có.",
+      "eyebrow": "CITIGYM",
+      "title": "Các dịch vụ của chúng tôi",
+      "description": "Khám phá các trải nghiệm tập luyện dành cho nhiều mục tiêu khác nhau, sau đó chọn dịch vụ để xem các lớp phù hợp bên dưới.",
+      "all": "Tất cả",
+      "allImageAlt": "Tổng quan các dịch vụ tập luyện tại CITIGYM",
       "ariaLabel": "Các dịch vụ hiện có tại CITIGYM",
       "selectAriaLabel": "Chọn {name}"
     },
@@ -95,7 +97,9 @@
       "variantCount": "{count} lựa chọn"
     },
     "variants": {
-      "title": "Các lựa chọn {service}",
+      "title": "Các lớp {service}",
+      "allTitle": "Tất cả lớp tập",
+      "resultCount": "Đang hiển thị {visible} trên {total}",
       "metadata": {
         "duration": "{minutes} phút",
         "caloriesRange": "{min}–{max} kcal",
@@ -171,6 +175,7 @@
     }
   },
   "memberships": {
+    "loading": "Đang tải chính sách giá hội viên",
     "banner": {
       "title": "CHÍNH SÁCH GIÁ",
       "imageAlt": "Hội viên CITIGYM tập luyện với thiết bị sức mạnh"

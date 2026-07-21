@@ -1,7 +1,7 @@
 import { Languages } from 'lucide-react';
 
 import type { Locale } from '@/i18n/routing';
-import type { PublicPost } from '@/modules/posts/types/post.types';
+import type { PublicPostDetail } from '@/modules/posts/types/post.types';
 import type { LocalizedPostContent } from '@/modules/posts/server/post-content';
 import { getLocalizedPostDate } from '@/modules/posts/utils/post-date';
 import {
@@ -13,7 +13,7 @@ import {
 import styles from './post-article.module.css';
 
 type PostArticleProps = {
-  post: PublicPost;
+  post: PublicPostDetail;
   content: LocalizedPostContent;
   locale: Locale;
   dateUnavailable: string;

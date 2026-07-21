@@ -84,9 +84,11 @@
       "imageAlt": "CITIGYM member training on cardio equipment"
     },
     "selector": {
-      "eyebrow": "Train your way",
-      "title": "Choose a service",
-      "description": "Select the training experience that fits your goal, then explore the available options.",
+      "eyebrow": "CITIGYM",
+      "title": "Our services",
+      "description": "Explore training experiences designed for different goals, then choose a service to focus the class list below.",
+      "all": "All",
+      "allImageAlt": "Overview of CITIGYM training services",
       "ariaLabel": "Available CITIGYM services",
       "selectAriaLabel": "Select {name}"
     },
@@ -95,7 +97,9 @@
       "variantCount": "{count, plural, =0 {No offerings} one {# offering} other {# offerings}}"
     },
     "variants": {
-      "title": "{service} options",
+      "title": "{service} classes",
+      "allTitle": "All classes",
+      "resultCount": "Showing {visible} of {total}",
       "metadata": {
         "duration": "{minutes} min",
         "caloriesRange": "{min}–{max} kcal",
@@ -171,6 +175,7 @@
     }
   },
   "memberships": {
+    "loading": "Loading membership pricing",
     "banner": {
       "title": "MEMBERSHIP PRICING",
       "imageAlt": "CITIGYM member training with strength equipment"

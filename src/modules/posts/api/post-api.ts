@@ -3,7 +3,8 @@ import { publicApiClient } from '@/shared/lib/public-api-client';
 import type {
   GetPublicPostsOptions,
   PaginatedPublicPosts,
-  PublicPost,
+  PublicPostDetail,
+  PublicPostListItem,
   PublicPostCategory,
 } from '../types/post.types';
 
@@ -31,7 +32,7 @@ function buildPublicPostsPath(options: GetPublicPostsOptions = {}) {
 
 export async function getPublicFeaturedPosts(
   options: Omit<GetPublicPostsOptions, 'isFeatured'> = {},
-): Promise<PublicPost[]> {
+): Promise<PublicPostListItem[]> {
   const response = await publicApiClient<PaginatedPublicPosts>(
     buildPublicPostsPath({
       ...options,
@@ -50,8 +51,8 @@ export async function getPublicPosts(
   });
 }
 
-export function getPublicPostBySlug(slug: string): Promise<PublicPost> {
-  return publicApiClient<PublicPost>(
+export function getPublicPostBySlug(slug: string): Promise<PublicPostDetail> {
+  return publicApiClient<PublicPostDetail>(
     `/posts/public/${encodeURIComponent(slug)}`,
   );
 }
