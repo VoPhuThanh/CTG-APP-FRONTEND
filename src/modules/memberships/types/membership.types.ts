@@ -1,3 +1,5 @@
+import type { PublicMediaAsset } from '@/shared/types/public-media-asset.types';
+
 export type PublicMembershipBenefit = {
   id: string;
   nameEn: string;
@@ -28,7 +30,7 @@ export type PublicMembershipLevel = {
   shortDescriptionVi: string | null;
   descriptionEn: string | null;
   descriptionVi: string | null;
-  imageUrl: string | null;
+  imageAsset: PublicMediaAsset | null;
   isFeatured: boolean;
   displayOrder: number;
   plans: PublicMembershipPlan[];

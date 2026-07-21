@@ -1,9 +1,3 @@
-import {
-  CalendarDays,
-  CircleDollarSign,
-  Coins,
-  WalletCards,
-} from 'lucide-react';
 import Image from 'next/image';
 
 import type { Locale } from '@/i18n/routing';
@@ -15,15 +9,8 @@ import type {
 } from '@/modules/memberships/types/membership.types';
 import { getMembershipPricing } from '@/modules/memberships/utils/membership-price';
 import { Reveal } from '@/shared/components/motion/reveal';
-import {
-  getLocalizedName,
-  getLocalizedShortDescription,
-} from '@/shared/utils/localized-field';
-import { getRenderableImageSource } from '@/shared/utils/image-source';
 
 type MembershipConfiguratorLabels = {
-  eyebrow: string;
-  title: string;
   levelSelector: string;
   planSelector: string;
   recommended: string;
@@ -33,7 +20,6 @@ type MembershipConfiguratorLabels = {
   dailyEstimate: string;
   pricingUnavailable: string;
   durationUnit: string;
-  imageAlt: (name: string) => string;
   durationValue: (months: number) => string;
 };
 
@@ -41,6 +27,7 @@ type MembershipConfiguratorProps = {
   levels: PublicMembershipLevel[];
   selectedLevel: PublicMembershipLevel;
   selectedPlan: PublicMembershipPlan | undefined;
+  selectedLevelName: string;
   locale: Locale;
   labels: MembershipConfiguratorLabels;
   onSelectLevel: (levelId: string) => void;
@@ -48,42 +35,28 @@ type MembershipConfiguratorProps = {
 };
 
 type PriceFactProps = {
-  icon: typeof CalendarDays;
   label: string;
   value: string;
   featured?: boolean;
 };
 
 function PriceFact({
-  icon: Icon,
   label,
   value,
   featured = false,
 }: Readonly<PriceFactProps>) {
   return (
-    <div
-      className={`border px-4 py-4 ${
-        featured
-          ? 'border-red-700 bg-red-700 text-white'
-          : 'border-slate-200 bg-white text-slate-900'
-      }`}
-    >
-      <div className="flex items-center gap-2">
-        <Icon
-          aria-hidden="true"
-          className={`size-4 ${featured ? 'text-white' : 'text-red-700'}`}
-        />
-        <p
-          className={`text-[0.68rem] font-extrabold tracking-[0.12em] uppercase ${
-            featured ? 'text-white/75' : 'text-slate-500'
-          }`}
-        >
-          {label}
-        </p>
-      </div>
-      <p className="mt-2 text-lg leading-snug font-black break-words sm:text-xl">
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(7rem,auto)] items-baseline gap-4 py-1.5">
+      <dt className="text-[0.68rem] leading-4 font-medium text-slate-500 sm:text-xs">
+        {label}
+      </dt>
+      <dd
+        className={`text-right text-xs leading-5 font-extrabold break-words sm:text-sm ${
+          featured ? 'text-red-700' : 'text-slate-800'
+        }`}
+      >
         {value}
-      </p>
+      </dd>
     </div>
   );
 }
@@ -92,123 +65,90 @@ export function MembershipConfigurator({
   levels,
   selectedLevel,
   selectedPlan,
+  selectedLevelName,
   locale,
   labels,
   onSelectLevel,
   onSelectPlan,
 }: Readonly<MembershipConfiguratorProps>) {
-  const selectedLevelName = getLocalizedName(selectedLevel, locale);
-  const shortDescription = getLocalizedShortDescription(selectedLevel, locale);
-  const imageSource = getRenderableImageSource(selectedLevel.imageUrl);
   const pricing = getMembershipPricing(selectedPlan, locale);
 
   return (
-    <Reveal direction="up" distance={28} once>
-      <section className="relative overflow-hidden bg-slate-50 px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
+    <Reveal direction="up" distance={20} once>
+      <section className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-10 lg:py-14">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(185,28,28,0.09),transparent_34%),radial-gradient(circle_at_bottom_right,rgba(15,23,42,0.08),transparent_38%)]"
+          className="pointer-events-none absolute inset-y-0 right-0 -z-20 w-3/5 opacity-60 [background:linear-gradient(135deg,transparent_0_35%,rgb(248_250_252)_35%_42%,transparent_42%_55%,rgb(248_250_252)_55%_62%,transparent_62%)]"
         />
 
-        <div className="relative mx-auto max-w-6xl">
-          <p className="text-xs font-extrabold tracking-[0.22em] text-red-700 uppercase">
-            {labels.eyebrow}
-          </p>
-          <h2 className="mt-3 max-w-3xl text-3xl leading-tight font-black tracking-tight text-slate-950 uppercase sm:text-4xl lg:text-5xl">
-            {labels.title}
-          </h2>
+        <div className="mx-auto max-w-6xl">
+          <div className="relative grid items-start gap-x-9 gap-y-7 lg:grid-cols-[17rem_minmax(19rem,22rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+            <div className="relative z-10 lg:col-span-2 lg:col-start-1 lg:row-start-1">
+              <MembershipLevelSelector
+                levels={levels}
+                selectedLevelId={selectedLevel.id}
+                locale={locale}
+                ariaLabel={labels.levelSelector}
+                onSelect={onSelectLevel}
+              />
+            </div>
 
-          <div className="mt-8">
-            <MembershipLevelSelector
-              levels={levels}
-              selectedLevelId={selectedLevel.id}
-              locale={locale}
-              ariaLabel={labels.levelSelector}
-              onSelect={onSelectLevel}
-            />
-          </div>
+            <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] lg:relative lg:inset-auto lg:z-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:h-[27rem] lg:opacity-100">
+              <Image
+                src="/images/membership-model.png"
+                alt=""
+                fill
+                sizes="(max-width: 1023px) 100vw, 34vw"
+                className="object-contain object-center lg:object-right lg:object-bottom"
+              />
+            </div>
 
-          <div
-            className={`mt-10 grid items-center gap-10 ${
-              imageSource
-                ? 'lg:grid-cols-[minmax(0,1.08fr)_minmax(22rem,0.92fr)] lg:gap-14'
-                : ''
-            }`}
-          >
-            <div>
-              <h2 className="text-3xl leading-tight font-black tracking-tight text-slate-950 uppercase sm:text-4xl">
-                {selectedLevelName}
-              </h2>
-
-              {shortDescription ? (
-                <p className="mt-4 max-w-2xl whitespace-pre-line text-sm leading-7 text-slate-600 sm:text-base">
-                  {shortDescription}
-                </p>
-              ) : null}
+            <div className="relative z-10 lg:col-start-1 lg:row-start-2">
+              <h2 className="sr-only">{selectedLevelName}</h2>
 
               {selectedLevel.plans.length > 0 ? (
-                <div className="mt-8">
-                  <MembershipPlanSelector
-                    plans={selectedLevel.plans}
-                    selectedPlanId={selectedPlan?.id ?? ''}
-                    ariaLabel={labels.planSelector}
-                    durationUnitLabel={labels.durationUnit}
-                    recommendedLabel={labels.recommended}
-                    onSelect={onSelectPlan}
-                  />
-                </div>
+                <MembershipPlanSelector
+                  plans={selectedLevel.plans}
+                  selectedPlanId={selectedPlan?.id ?? ''}
+                  ariaLabel={labels.planSelector}
+                  durationUnitLabel={labels.durationUnit}
+                  recommendedLabel={labels.recommended}
+                  onSelect={onSelectPlan}
+                />
               ) : (
-                <div className="mt-8 border border-dashed border-slate-300 bg-white px-5 py-8 text-center font-semibold text-slate-600">
+                <div className="border-y border-dashed border-slate-300 bg-white/85 px-4 py-8 text-center text-sm font-semibold text-slate-600">
                   {labels.pricingUnavailable}
                 </div>
               )}
+            </div>
 
+            <div className="relative z-10 lg:col-start-2 lg:row-start-2">
               {selectedPlan && pricing ? (
-                <div className="mt-8 grid grid-cols-2 gap-3">
+                <dl className="border-l-2 border-red-700 bg-white/88 py-1 pl-5 backdrop-blur-[1px] sm:pl-7">
                   <PriceFact
-                    icon={CalendarDays}
                     label={labels.duration}
                     value={labels.durationValue(selectedPlan.durationMonths)}
                   />
                   <PriceFact
-                    icon={CircleDollarSign}
                     label={labels.totalPrice}
                     value={pricing.total}
                     featured
                   />
                   <PriceFact
-                    icon={WalletCards}
                     label={labels.monthlyEstimate}
                     value={pricing.monthly}
                   />
                   <PriceFact
-                    icon={Coins}
                     label={labels.dailyEstimate}
                     value={pricing.daily}
                   />
-                </div>
+                </dl>
               ) : selectedPlan ? (
-                <div className="mt-8 border border-red-200 bg-red-50 px-5 py-6 font-semibold text-red-900">
+                <div className="border-l-2 border-red-700 bg-white/90 px-5 py-6 text-sm font-semibold text-red-900">
                   {labels.pricingUnavailable}
                 </div>
               ) : null}
             </div>
-
-            {imageSource ? (
-              <div className="relative order-last h-[22rem] overflow-hidden bg-slate-200 sm:h-[28rem] lg:h-[34rem]">
-                <Image
-                  src={imageSource}
-                  alt={labels.imageAlt(selectedLevelName)}
-                  fill
-                  sizes="(max-width: 1023px) calc(100vw - 40px), 45vw"
-                  className="object-cover object-center"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-linear-to-t from-slate-950/25 via-transparent to-transparent"
-                />
-              </div>
-            ) : null}
           </div>
         </div>
       </section>

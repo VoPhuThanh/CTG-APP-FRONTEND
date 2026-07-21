@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 
 import type { Locale } from '@/i18n/routing';
+import { getPageBanner } from '@/modules/banners/api/banner.api';
 import { getPublicClubs } from '@/modules/clubs/api/club.api';
 import type { PublicClub } from '@/modules/clubs/types/club.types';
 import { getPublicMembershipLevels } from '@/modules/memberships/api/membership.api';
@@ -29,7 +30,7 @@ export default async function MembershipsPage({
 }: Readonly<MembershipsPageProps>) {
   const { locale } = await params;
 
-  const [t, membershipsResult, clubsResult] = await Promise.all([
+  const [t, membershipsResult, clubsResult, banner] = await Promise.all([
     getTranslations({ locale, namespace: 'memberships' }),
     getPublicMembershipLevels()
       .then<MembershipsResult>((data) => ({ data, hasError: false }))
@@ -37,12 +38,16 @@ export default async function MembershipsPage({
     getPublicClubs()
       .then<ClubsResult>((data) => ({ data, hasError: false }))
       .catch<ClubsResult>(() => ({ data: [], hasError: true })),
+    getPageBanner('memberships'),
   ]);
 
   return (
     <main>
       <MainPageBanner
         page="memberships"
+        imageAsset={banner?.imageAsset ?? null}
+        mobileImageAsset={banner?.mobileImageAsset ?? null}
+        locale={locale}
         title={t('banner.title')}
         imageAlt={t('banner.imageAlt')}
         priority

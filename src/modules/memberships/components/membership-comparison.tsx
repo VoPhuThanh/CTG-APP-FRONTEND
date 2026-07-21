@@ -1,31 +1,16 @@
-'use client';
-
-import { ChevronUp } from 'lucide-react';
 import Image from 'next/image';
-import { useMemo, useState } from 'react';
 
 import type { Locale } from '@/i18n/routing';
-import { DesktopMembershipComparison } from '@/modules/memberships/components/desktop-membership-comparison';
-import { MobileMembershipComparison } from '@/modules/memberships/components/mobile-membership-comparison';
+import { MembershipBenefitsTable } from '@/modules/memberships/components/membership-benefits-table';
 import type { PublicMembershipLevel } from '@/modules/memberships/types/membership.types';
-import {
-  filterDesktopComparisonBenefits,
-  filterPairwiseComparisonBenefits,
-  getMembershipBenefitUnion,
-} from '@/modules/memberships/utils/membership-comparison';
+import { getMembershipBenefitUnion } from '@/modules/memberships/utils/membership-comparison';
 import { Reveal } from '@/shared/components/motion/reveal';
 
 type MembershipComparisonLabels = {
   title: string;
-  description: string;
-  differencesOnly: string;
-  selectedLevel: string;
-  compareWith: string;
   included: string;
   notIncluded: string;
-  details: string;
-  noDifferences: string;
-  collapse: string;
+  unavailable: string;
   benefitColumn: string;
   tableCaption: string;
 };
@@ -33,53 +18,24 @@ type MembershipComparisonLabels = {
 type MembershipComparisonProps = {
   id: string;
   levels: PublicMembershipLevel[];
-  selectedLevel: PublicMembershipLevel;
-  comparisonLevel: PublicMembershipLevel;
   locale: Locale;
   labels: MembershipComparisonLabels;
-  onSelectComparisonLevel: (levelId: string) => void;
-  onCollapse: () => void;
 };
 
 export function MembershipComparison({
   id,
   levels,
-  selectedLevel,
-  comparisonLevel,
   locale,
   labels,
-  onSelectComparisonLevel,
-  onCollapse,
 }: Readonly<MembershipComparisonProps>) {
-  const [differencesOnly, setDifferencesOnly] = useState(false);
-  const benefitUnion = useMemo(
-    () => getMembershipBenefitUnion(levels),
-    [levels],
-  );
-  const desktopBenefits = useMemo(
-    () =>
-      filterDesktopComparisonBenefits(benefitUnion, levels, differencesOnly),
-    [benefitUnion, differencesOnly, levels],
-  );
-  const mobileBenefits = useMemo(
-    () =>
-      filterPairwiseComparisonBenefits(
-        benefitUnion,
-        selectedLevel,
-        comparisonLevel,
-        differencesOnly,
-      ),
-    [benefitUnion, comparisonLevel, differencesOnly, selectedLevel],
-  );
-  const comparisonOptions = levels.filter(
-    (level) => level.id !== selectedLevel.id,
-  );
+  const benefits = getMembershipBenefitUnion(levels);
 
   return (
-    <Reveal direction="up" distance={28} once>
+    <Reveal direction="up" distance={20} once>
       <section
         id={id}
-        className="relative isolate overflow-hidden px-5 py-14 sm:px-8 sm:py-16 lg:py-20"
+        aria-labelledby={`${id}-title`}
+        className="relative isolate overflow-hidden px-2 py-9 sm:px-8 sm:py-12 lg:py-16"
       >
         <Image
           src="/images/gym-stock-2.jpg"
@@ -90,77 +46,33 @@ export function MembershipComparison({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-slate-950/82"
+          className="absolute inset-0 -z-20 bg-slate-950/52"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_right,rgba(185,28,28,0.35),transparent_38%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(120deg,rgba(2,6,23,0.24),transparent_45%,rgba(127,29,29,0.18))]"
         />
 
         <div className="mx-auto max-w-6xl">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div className="max-w-3xl text-white">
-              <h2 className="text-2xl leading-tight font-black tracking-tight uppercase sm:text-3xl lg:text-4xl">
-                {labels.title}
-              </h2>
-              <p className="mt-4 text-sm leading-7 text-white/75 sm:text-base">
-                {labels.description}
-              </p>
-            </div>
+          <h2 id={`${id}-title`} className="sr-only">
+            {labels.title}
+          </h2>
 
-            <label className="inline-flex min-h-11 cursor-pointer items-center gap-3 self-start bg-white px-4 py-3 text-sm font-bold text-slate-800 lg:self-auto">
-              <input
-                type="checkbox"
-                checked={differencesOnly}
-                onChange={(event) => setDifferencesOnly(event.target.checked)}
-                className="size-4 accent-red-700"
-              />
-              {labels.differencesOnly}
-            </label>
-          </div>
-
-          <div className="mt-8 hidden lg:block">
-            <DesktopMembershipComparison
+          {benefits.length > 0 ? (
+            <MembershipBenefitsTable
               levels={levels}
-              benefits={desktopBenefits}
-              selectedLevelId={selectedLevel.id}
+              benefits={benefits}
               locale={locale}
-              includedLabel={labels.included}
-              notIncludedLabel={labels.notIncluded}
-              detailsLabel={labels.details}
-              noDifferencesLabel={labels.noDifferences}
               benefitColumnLabel={labels.benefitColumn}
               tableCaption={labels.tableCaption}
-            />
-          </div>
-
-          <div className="mt-8 lg:hidden">
-            <MobileMembershipComparison
-              selectedLevel={selectedLevel}
-              comparisonLevel={comparisonLevel}
-              comparisonOptions={comparisonOptions}
-              benefits={mobileBenefits}
-              locale={locale}
-              selectedLabel={labels.selectedLevel}
-              compareWithLabel={labels.compareWith}
               includedLabel={labels.included}
               notIncludedLabel={labels.notIncluded}
-              detailsLabel={labels.details}
-              noDifferencesLabel={labels.noDifferences}
-              onSelectComparisonLevel={onSelectComparisonLevel}
             />
-          </div>
-
-          <div className="mt-8 flex justify-center">
-            <button
-              type="button"
-              onClick={onCollapse}
-              className="inline-flex min-h-12 items-center gap-2 bg-red-700 px-6 py-3 text-sm font-extrabold text-white uppercase transition hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <ChevronUp aria-hidden="true" className="size-4" />
-              {labels.collapse}
-            </button>
-          </div>
+          ) : (
+            <div className="border-l-4 border-red-700 bg-white px-5 py-12 text-center text-sm font-semibold text-slate-600 shadow-xl">
+              {labels.unavailable}
+            </div>
+          )}
         </div>
       </section>
     </Reveal>

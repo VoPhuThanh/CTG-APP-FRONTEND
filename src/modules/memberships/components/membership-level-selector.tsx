@@ -1,6 +1,6 @@
 import type { Locale } from '@/i18n/routing';
 import type { PublicMembershipLevel } from '@/modules/memberships/types/membership.types';
-import { getLocalizedName } from '@/shared/utils/localized-field';
+import { getLocalizedMembershipName } from '@/modules/memberships/utils/membership-localization';
 
 type MembershipLevelSelectorProps = {
   levels: PublicMembershipLevel[];
@@ -17,23 +17,15 @@ export function MembershipLevelSelector({
   ariaLabel,
   onSelect,
 }: Readonly<MembershipLevelSelectorProps>) {
-  if (levels.length === 1) {
-    return (
-      <div className="inline-flex min-h-12 items-center border-b-3 border-red-700 px-4 text-sm font-black tracking-wide text-red-800 uppercase">
-        {getLocalizedName(levels[0], locale)}
-      </div>
-    );
-  }
-
   return (
     <div
       role="group"
       aria-label={ariaLabel}
-      className="flex snap-x gap-2 overflow-x-auto pb-2 [scrollbar-width:thin]"
+      className="grid grid-cols-2 items-stretch gap-x-2 gap-y-1 sm:grid-cols-3 lg:grid-cols-5"
     >
       {levels.map((level) => {
         const isSelected = level.id === selectedLevelId;
-        const name = getLocalizedName(level, locale);
+        const name = getLocalizedMembershipName(level, locale, level.slug);
 
         return (
           <button
@@ -41,13 +33,19 @@ export function MembershipLevelSelector({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onSelect(level.id)}
-            className={`min-h-12 min-w-36 snap-start border px-4 py-3 text-sm leading-5 font-extrabold tracking-wide uppercase transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${
-              isSelected
-                ? 'border-red-700 bg-red-700 text-white shadow-md'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-red-300 hover:text-red-800'
+            className={`group min-h-11 w-full px-1 py-2 text-center text-[0.8rem] leading-4 font-extrabold break-words uppercase transition sm:px-2 sm:text-sm sm:leading-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${
+              isSelected ? 'text-red-700' : 'text-slate-700 hover:text-red-700'
             }`}
           >
-            {name}
+            <span
+              className={`inline-block border-b-2 pb-0.5 ${
+                isSelected
+                  ? 'border-red-700'
+                  : 'border-transparent group-hover:border-red-200'
+              }`}
+            >
+              {name}
+            </span>
           </button>
         );
       })}

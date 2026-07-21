@@ -1,6 +1,6 @@
 'use client';
 
-import { AlertCircle, ChevronDown, RefreshCw } from 'lucide-react';
+import { AlertCircle, RefreshCw } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';
 
@@ -8,20 +8,17 @@ import type { Locale } from '@/i18n/routing';
 import type { PublicClub } from '@/modules/clubs/types/club.types';
 import { MembershipComparison } from '@/modules/memberships/components/membership-comparison';
 import { MembershipConfigurator } from '@/modules/memberships/components/membership-configurator';
-import { SelectedMembershipBenefits } from '@/modules/memberships/components/selected-membership-benefits';
 import type { PublicMembershipLevel } from '@/modules/memberships/types/membership.types';
+import { getLocalizedMembershipName } from '@/modules/memberships/utils/membership-localization';
 import {
-  getDefaultMembershipLevel,
-  getDefaultMembershipPlan,
-  sortMembershipLevels,
-} from '@/modules/memberships/utils/membership-selection';
+  getInitialMembershipPageSelection,
+  resolveMembershipPageSelection,
+  selectMembershipLevel,
+  selectMembershipPlan,
+} from '@/modules/memberships/utils/membership-page-state';
+import { sortMembershipLevels } from '@/modules/memberships/utils/membership-selection';
 import { ClubTourRegistrationSection } from '@/shared/components/forms/club-tour-registration-section';
-import { Reveal } from '@/shared/components/motion/reveal';
-import {
-  getLocalizedDescription,
-  getLocalizedName,
-  getLocalizedShortDescription,
-} from '@/shared/utils/localized-field';
+import { getLocalizedName } from '@/shared/utils/localized-field';
 
 const COMPARISON_ID = 'membership-comparison';
 
@@ -45,53 +42,18 @@ export function MembershipPageContent({
     () => sortMembershipLevels(initialLevels),
     [initialLevels],
   );
-  const defaultLevel = getDefaultMembershipLevel(levels);
-  const [selectedLevelId, setSelectedLevelId] = useState(
-    defaultLevel?.id ?? '',
+  const [selection, setSelection] = useState(() =>
+    getInitialMembershipPageSelection(levels),
   );
-  const [selectedPlanId, setSelectedPlanId] = useState(
-    getDefaultMembershipPlan(defaultLevel)?.id ?? '',
-  );
-  const [comparisonLevelId, setComparisonLevelId] = useState(
-    levels.find((level) => level.id !== defaultLevel?.id)?.id ?? '',
-  );
-  const [isComparisonExpanded, setIsComparisonExpanded] = useState(false);
-
-  const selectedLevel =
-    levels.find((level) => level.id === selectedLevelId) ?? defaultLevel;
-  const selectedPlan = selectedLevel?.plans.find(
-    (plan) => plan.id === selectedPlanId,
-  );
-  const comparisonLevel =
-    levels.find(
-      (level) =>
-        level.id === comparisonLevelId && level.id !== selectedLevel?.id,
-    ) ?? levels.find((level) => level.id !== selectedLevel?.id);
+  const { level: selectedLevel, plan: selectedPlan } =
+    resolveMembershipPageSelection(levels, selection);
 
   function handleSelectLevel(levelId: string) {
-    const nextLevel = levels.find((level) => level.id === levelId);
-
-    if (!nextLevel || nextLevel.id === selectedLevel?.id) {
-      return;
-    }
-
-    setSelectedLevelId(nextLevel.id);
-    setSelectedPlanId(getDefaultMembershipPlan(nextLevel)?.id ?? '');
-
-    if (
-      comparisonLevelId === nextLevel.id ||
-      !levels.some((level) => level.id === comparisonLevelId)
-    ) {
-      setComparisonLevelId(
-        levels.find((level) => level.id !== nextLevel.id)?.id ?? '',
-      );
-    }
+    setSelection((current) => selectMembershipLevel(levels, current, levelId));
   }
 
   function handleSelectPlan(planId: string) {
-    if (selectedLevel?.plans.some((plan) => plan.id === planId)) {
-      setSelectedPlanId(planId);
-    }
+    setSelection((current) => selectMembershipPlan(levels, current, planId));
   }
 
   const clubOptions = clubs.map((club) => ({
@@ -184,12 +146,11 @@ export function MembershipPageContent({
     );
   }
 
-  const selectedLevelName = getLocalizedName(selectedLevel, locale);
-  const shortDescription = getLocalizedShortDescription(selectedLevel, locale);
-  const longDescription = getLocalizedDescription(selectedLevel, locale);
-  const showLongDescription =
-    Boolean(longDescription.trim()) &&
-    longDescription.trim() !== shortDescription.trim();
+  const selectedLevelName = getLocalizedMembershipName(
+    selectedLevel,
+    locale,
+    selectedLevel.slug,
+  );
 
   return (
     <>
@@ -197,10 +158,9 @@ export function MembershipPageContent({
         levels={levels}
         selectedLevel={selectedLevel}
         selectedPlan={selectedPlan}
+        selectedLevelName={selectedLevelName}
         locale={locale}
         labels={{
-          eyebrow: t('configurator.eyebrow'),
-          title: t('configurator.title'),
           levelSelector: t('configurator.levelSelector'),
           planSelector: t('configurator.planSelector'),
           recommended: t('configurator.recommended'),
@@ -210,78 +170,25 @@ export function MembershipPageContent({
           dailyEstimate: t('pricing.dailyEstimate'),
           pricingUnavailable: t('pricing.unavailable'),
           durationUnit: t('pricing.durationUnit'),
-          imageAlt: (name) => t('configurator.imageAlt', { name }),
           durationValue: (months) => t('pricing.durationValue', { months }),
         }}
         onSelectLevel={handleSelectLevel}
         onSelectPlan={handleSelectPlan}
       />
 
-      {showLongDescription ? (
-        <Reveal direction="up" distance={20} once>
-          <section className="bg-white px-5 pt-4 pb-14 sm:px-8 sm:pb-16">
-            <div className="mx-auto max-w-3xl border-l-4 border-red-700 pl-5 sm:pl-7">
-              <h2 className="text-xl font-black text-slate-900 uppercase sm:text-2xl">
-                {t('description.title', { name: selectedLevelName })}
-              </h2>
-              <p className="mt-4 whitespace-pre-line text-sm leading-7 text-slate-600 sm:text-base">
-                {longDescription}
-              </p>
-            </div>
-          </section>
-        </Reveal>
-      ) : null}
-
-      <SelectedMembershipBenefits
-        level={selectedLevel}
+      <MembershipComparison
+        id={COMPARISON_ID}
+        levels={levels}
         locale={locale}
-        heading={t('benefits.title', { name: selectedLevelName })}
-        unavailableLabel={t('benefits.unavailable')}
-        detailsLabel={t('benefits.details')}
+        labels={{
+          title: t('comparison.title'),
+          included: t('comparison.included'),
+          notIncluded: t('comparison.notIncluded'),
+          unavailable: t('benefits.unavailable'),
+          benefitColumn: t('comparison.benefitColumn'),
+          tableCaption: t('comparison.tableCaption'),
+        }}
       />
-
-      {levels.length > 1 && !isComparisonExpanded ? (
-        <section className="bg-white px-5 pb-14 sm:px-8 sm:pb-16">
-          <div className="mx-auto flex max-w-6xl justify-center">
-            <button
-              type="button"
-              aria-expanded="false"
-              aria-controls={COMPARISON_ID}
-              onClick={() => setIsComparisonExpanded(true)}
-              className="inline-flex min-h-13 items-center gap-2 bg-red-700 px-7 py-3 text-sm font-extrabold text-white uppercase transition hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-700"
-            >
-              <ChevronDown aria-hidden="true" className="size-4" />
-              {t('comparison.expand')}
-            </button>
-          </div>
-        </section>
-      ) : null}
-
-      {isComparisonExpanded && comparisonLevel ? (
-        <MembershipComparison
-          id={COMPARISON_ID}
-          levels={levels}
-          selectedLevel={selectedLevel}
-          comparisonLevel={comparisonLevel}
-          locale={locale}
-          labels={{
-            title: t('comparison.title'),
-            description: t('comparison.description'),
-            differencesOnly: t('comparison.differencesOnly'),
-            selectedLevel: t('comparison.selectedLevel'),
-            compareWith: t('comparison.compareWith'),
-            included: t('comparison.included'),
-            notIncluded: t('comparison.notIncluded'),
-            details: t('benefits.details'),
-            noDifferences: t('comparison.noDifferences'),
-            collapse: t('comparison.collapse'),
-            benefitColumn: t('comparison.benefitColumn'),
-            tableCaption: t('comparison.tableCaption'),
-          }}
-          onSelectComparisonLevel={setComparisonLevelId}
-          onCollapse={() => setIsComparisonExpanded(false)}
-        />
-      ) : null}
 
       {registrationSection}
     </>

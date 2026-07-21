@@ -54,7 +54,7 @@ export function SiteHeader() {
                 onClick={() => {
                   setIsMenuOpen(false);
                 }}
-                className="rounded-md px-3 py-3 text-sm font-bold uppercase tracking-wide text-slate-700 transition hover:bg-slate-100 hover:text-red-800"
+                className="rounded-md px-3 py-3 text-sm font-bold uppercase tracking-wide text-slate-700 transition hover:text-red-800"
               >
                 {tNav(item.labelKey)}
               </Link>

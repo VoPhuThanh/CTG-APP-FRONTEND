@@ -30,37 +30,3 @@ export function membershipIncludesBenefit(
 ): boolean {
   return level.benefits.some((benefit) => benefit.id === benefitId);
 }
-
-export function filterDesktopComparisonBenefits(
-  benefits: PublicMembershipBenefit[],
-  levels: PublicMembershipLevel[],
-  differencesOnly: boolean,
-): PublicMembershipBenefit[] {
-  if (!differencesOnly || levels.length < 2) {
-    return benefits;
-  }
-
-  return benefits.filter((benefit) => {
-    const firstStatus = membershipIncludesBenefit(levels[0], benefit.id);
-    return levels.some(
-      (level) => membershipIncludesBenefit(level, benefit.id) !== firstStatus,
-    );
-  });
-}
-
-export function filterPairwiseComparisonBenefits(
-  benefits: PublicMembershipBenefit[],
-  selectedLevel: PublicMembershipLevel,
-  comparisonLevel: PublicMembershipLevel,
-  differencesOnly: boolean,
-): PublicMembershipBenefit[] {
-  if (!differencesOnly) {
-    return benefits;
-  }
-
-  return benefits.filter(
-    (benefit) =>
-      membershipIncludesBenefit(selectedLevel, benefit.id) !==
-      membershipIncludesBenefit(comparisonLevel, benefit.id),
-  );
-}

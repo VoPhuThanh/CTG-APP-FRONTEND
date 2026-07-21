@@ -21,7 +21,7 @@ export function MembershipPlanSelector({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="grid grid-cols-2 gap-3 sm:grid-cols-3"
+      className="flex flex-wrap justify-center"
     >
       {plans.map((plan) => {
         const isSelected = plan.id === selectedPlanId;
@@ -32,22 +32,20 @@ export function MembershipPlanSelector({
             type="button"
             aria-pressed={isSelected}
             onClick={() => onSelect(plan.id)}
-            className={`relative min-h-24 border px-3 py-4 text-center transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${
+            className={`relative min-h-18 basis-1/4 border-x-0 border-t-0 px-1 py-2 text-center transition lg:basis-1/2 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 ${
               isSelected
-                ? 'border-red-700 bg-red-50 text-red-900 shadow-sm'
-                : 'border-slate-200 bg-white text-slate-700 hover:border-red-300'
+                ? 'border-b-2 border-red-700 text-red-700'
+                : 'border-b border-slate-200 text-slate-700 hover:border-red-300 hover:text-red-700'
             }`}
           >
             {plan.isFeatured ? (
-              <span className="absolute inset-x-2 -top-2 mx-auto w-fit bg-red-700 px-2 py-1 text-[0.62rem] font-extrabold tracking-wide text-white uppercase">
-                {recommendedLabel}
-              </span>
+              <span className="sr-only">{recommendedLabel}</span>
             ) : null}
 
-            <span className="block text-4xl leading-none font-black">
+            <span className="block text-2xl leading-none font-black sm:text-3xl">
               {plan.durationMonths}
             </span>
-            <span className="mt-2 block text-sm font-semibold text-slate-500">
+            <span className="mt-1 block text-[0.62rem] font-bold tracking-wide text-slate-500 uppercase sm:text-[0.68rem]">
               {durationUnitLabel}
             </span>
           </button>
