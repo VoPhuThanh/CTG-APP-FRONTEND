@@ -6,6 +6,7 @@ import { PublicService } from '@/modules/services/types/service.types';
 import { PublicMediaImage } from '@/shared/components/media/public-media-image';
 import { getLocalizedName } from '@/shared/utils/localized-field';
 import { getPublicMediaSource } from '@/shared/utils/public-media-asset';
+import { CornerBreadcrumbHover } from '@/shared/components/media/corner-breadcrumb-hover';
 
 type HomeServicesSectionProps = {
   services: PublicService[];
@@ -45,18 +46,18 @@ function ServiceCard({
           locale={locale}
           fallbackAlt={name}
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-          className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
+          className="absolute inset-0 size-full object-cover"
         />
       ) : (
         <div className="absolute inset-0 bg-linear-to-br from-zinc-900 via-zinc-800 to-red-950" />
       )}
 
-      <div className="absolute inset-0 bg-black/20 transition duration-300 group-hover:bg-red-900/70" />
+      <div className="absolute inset-0 z-[1] bg-black/20 transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#a50000]/70" />
 
-      <div className="pointer-events-none absolute inset-y-0 left-1/2 w-28 -translate-x-1/2 -skew-x-12 bg-white/10 opacity-0 transition duration-300 group-hover:opacity-100" />
+      <CornerBreadcrumbHover imageClassName="opacity-25" />
 
-      <div className="absolute inset-0 flex items-center justify-center p-8 text-center">
-        <h3 className="text-2xl font-black uppercase tracking-tight text-white drop-shadow-lg transition duration-300 group-hover:scale-105 md:text-3xl">
+      <div className="absolute inset-0 z-[3] flex items-center justify-center p-8 text-center">
+        <h3 className="text-2xl font-medium uppercase tracking-normal text-white drop-shadow-lg md:text-3xl">
           {name}
         </h3>
       </div>
@@ -76,15 +77,18 @@ function SeeMoreCard({ label }: Readonly<{ label: string }>) {
         alt=""
         fill
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-        className="object-cover transition duration-500 group-hover:scale-105"
+        className="object-cover"
       />
 
-      <div className="absolute inset-0 bg-black/35 transition duration-300 group-hover:bg-red-900/70" />
+      <div className="absolute inset-0 z-[1] bg-black/35 transition-colors duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:bg-[#a50000]/70" />
 
-      <div className="pointer-events-none absolute inset-y-0 left-1/2 w-28 -translate-x-1/2 -skew-x-12 bg-white/10 opacity-0 transition duration-300 group-hover:opacity-100" />
+      <CornerBreadcrumbHover
+        className="size-52 md:size-64 xl:size-72"
+        imageClassName="opacity-25"
+      />
 
-      <div className="absolute inset-0 flex items-center justify-center p-8 text-center">
-        <h3 className="text-2xl font-black uppercase tracking-tight text-white drop-shadow-lg transition duration-300 group-hover:scale-105 md:text-3xl">
+      <div className="absolute inset-0 z-[3] flex items-center justify-center p-8 text-center">
+        <h3 className="text-2xl font-medium uppercase tracking-normal text-white drop-shadow-lg md:text-3xl">
           {label}
         </h3>
       </div>
@@ -102,21 +106,27 @@ export function HomeServicesSection({
   const visibleServices = services.slice(0, 3);
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 px-5 py-14 text-center sm:px-8 sm:py-16 xl:py-20">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(148,163,184,0.18),transparent_55%)]" />
+    <section className="relative overflow-hidden bg-[#f8f9fa] py-16 text-[#454545]">
+      <div
+        className="absolute inset-0 bg-cover bg-center opacity-10"
+        style={{
+          backgroundImage: "url('/images/page-banners/service-banner.jpg')",
+        }}
+        aria-hidden="true"
+      />
 
-      <div className="relative mx-auto max-w-455">
-        <div className="mx-auto max-w-3xl">
-          <h2 className="text-3xl font-black uppercase tracking-wide text-slate-700">
+      <div className="relative z-10 w-full">
+        <div className="mx-auto mb-12 w-full px-4 text-center">
+          <h2 className="m-0 text-[32px] font-bold uppercase leading-[1.2] text-[#454545]">
             {title}
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-6 text-slate-600">
+          <p className="mx-auto mt-5 w-full max-w-[420px] text-[16px] font-normal leading-[1.2] text-[#454545]">
             {subtitle}
           </p>
         </div>
 
-        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-7 xl:mt-14 xl:grid-cols-4">
+        <div className="grid w-full grid-cols-1 gap-6 px-6 sm:grid-cols-2 xl:grid-cols-4 xl:px-7">
           {visibleServices.map((service) => (
             <ServiceCard key={service.id} service={service} locale={locale} />
           ))}

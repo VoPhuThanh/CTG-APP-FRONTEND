@@ -53,7 +53,7 @@ export function ClubGallery({
       <section className="relative overflow-hidden px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.035] grayscale"
+          className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-[0.35] grayscale"
           style={{
             backgroundImage: "url('/images/post-section-bg.jpg')",
           }}
@@ -70,7 +70,7 @@ export function ClubGallery({
               {title}
             </h2>
 
-            <p className="mx-auto mt-5 max-w-2xl whitespace-pre-line text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+            <p className="mx-auto mt-5 font-body max-w-2xl whitespace-pre-line text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
               {description}
             </p>
 
@@ -79,7 +79,7 @@ export function ClubGallery({
                 value={selectedDistrict}
                 onChange={(event) => setSelectedDistrict(event.target.value)}
                 aria-label={districtPlaceholder}
-                className="h-12 w-full appearance-none border border-slate-200 bg-white px-5 pr-12 text-left text-base text-slate-700 outline-none transition focus:border-red-700 focus:ring-2 focus:ring-red-700/15"
+                className="h-12 w-full font-body appearance-none border border-slate-200 bg-white px-5 pr-12 text-left text-base text-slate-700 outline-none transition focus:border-red-700 focus:ring-2 focus:ring-red-700/15"
               >
                 <option value="" disabled>
                   {districtPlaceholder}

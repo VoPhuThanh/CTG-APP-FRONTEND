@@ -1,12 +1,19 @@
 import type { Metadata } from 'next';
-import { Be_Vietnam_Pro } from 'next/font/google';
-
 import './globals.css';
 
-const beVietnamPro = Be_Vietnam_Pro({
+import { Roboto, Roboto_Condensed } from 'next/font/google';
+
+const robotoCondensed = Roboto_Condensed({
   subsets: ['latin', 'vietnamese'],
-  weight: ['400', '500', '600', '700', '800', '900'],
-  variable: '--font-be-vietnam-pro',
+  display: 'swap',
+  variable: '--font-roboto-condensed',
+});
+
+const roboto = Roboto({
+  subsets: ['latin', 'vietnamese'],
+  weight: ['400', '500', '700', '900'],
+  variable: '--font-roboto',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -20,7 +27,11 @@ type RootLayoutProps = {
 
 export default function RootLayout({ children }: Readonly<RootLayoutProps>) {
   return (
-    <html lang="vi" className={beVietnamPro.variable} suppressHydrationWarning>
+    <html
+      lang="vi"
+      className={`${robotoCondensed.variable} ${roboto.variable} antialiased`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen font-sans antialiased">{children}</body>
     </html>
   );

@@ -55,7 +55,7 @@ export function FloatingPromo() {
             duration: 0.45,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="fixed bottom-6 left-6 z-50 hidden w-72 overflow-hidden rounded-sm bg-white shadow-2xl xl:block"
+          className="fixed bottom-3 left-3 z-50 hidden w-75 xl:block"
         >
           <button
             type="button"
@@ -64,7 +64,7 @@ export function FloatingPromo() {
               sessionStorage.setItem(STORAGE_KEY, 'true');
               setShouldRender(false);
             }}
-            className="absolute right-2 top-2 z-10 flex size-8 items-center justify-center rounded-full bg-red-700 text-white shadow-md transition hover:bg-red-800"
+            className="absolute -right-3 -top-3 z-10 flex size-6 items-center justify-center rounded-full bg-red-700 text-white shadow-md transition hover:bg-red-800"
           >
             <X className="size-5" aria-hidden="true" />
           </button>

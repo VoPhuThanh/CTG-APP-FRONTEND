@@ -10,7 +10,6 @@ import { ServiceVariantGrid } from '@/modules/services/components/service-varian
 import { useServicePageController } from '@/modules/services/hooks/use-service-page-controller';
 import type { PublicService } from '@/modules/services/types/service.types';
 import { Reveal } from '@/shared/components/motion/reveal';
-import { getLocalizedName } from '@/shared/utils/localized-field';
 
 type ServicePageContentProps = {
   initialServices: PublicService[];
@@ -30,8 +29,6 @@ export function ServicePageContent({
     services,
     servicesStatus,
     selectedSlug,
-    selectedService,
-    filteredVariantCount,
     visibleVariants,
     hasMore,
     selectService,
@@ -56,12 +53,6 @@ export function ServicePageContent({
     [t],
   );
 
-  const variantTitle = selectedService
-    ? t('variants.title', {
-        service: getLocalizedName(selectedService, locale),
-      })
-    : t('variants.allTitle');
-
   return (
     <Reveal direction="up" distance={32} once>
       <section className="relative overflow-hidden bg-[#f7f7f5] px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
@@ -70,7 +61,7 @@ export function ServicePageContent({
           className="pointer-events-none absolute inset-0 opacity-50 [background-image:radial-gradient(ellipse_at_center,transparent_0,transparent_44%,rgba(185,28,28,0.055)_45%,transparent_47%),linear-gradient(135deg,transparent_0,transparent_48%,rgba(148,163,184,0.07)_49%,transparent_51%)] [background-size:520px_260px,760px_520px]"
         />
 
-        <div className="relative mx-auto max-w-6xl">
+        <div className="relative mx-auto max-w-[1218px]">
           <header className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-extrabold uppercase tracking-[0.24em] text-red-700">
               {t('selector.eyebrow')}
@@ -106,8 +97,6 @@ export function ServicePageContent({
                   services={services}
                   selectedSlug={selectedSlug}
                   locale={locale}
-                  allLabel={t('selector.all')}
-                  allImageAlt={t('selector.allImageAlt')}
                   ariaLabel={t('selector.ariaLabel')}
                   imageUnavailableLabel={t('states.imageUnavailable')}
                   getSelectLabel={(name) =>
@@ -117,20 +106,20 @@ export function ServicePageContent({
                 />
               </div>
 
-              <div id="selected-service-panel" className="mt-14 sm:mt-16">
+              <div
+                id="selected-service-panel"
+                className="mt-16 sm:mt-20 lg:mt-24"
+              >
                 <ServiceVariantGrid
                   items={visibleVariants}
                   locale={locale}
-                  title={variantTitle}
-                  resultCountLabel={t('variants.resultCount', {
-                    visible: visibleVariants.length,
-                    total: filteredVariantCount,
-                  })}
                   emptyLabel={t('states.noVariants')}
                   loadMoreLabel={t('actions.loadMore')}
                   imageUnavailableLabel={t('states.imageUnavailable')}
                   getDetailLinkLabel={(name) =>
-                    t('actions.viewVariant', { name })
+                    t('actions.viewVariant', {
+                      name,
+                    })
                   }
                   hasMore={hasMore}
                   metadataLabels={metadataLabels}

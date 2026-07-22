@@ -54,7 +54,7 @@ export function ClubIntroductionSection({
 
   return (
     <Reveal direction="up" distance={36} once>
-      <section className="relative overflow-hidden bg-white px-5 py-14 sm:px-8 sm:py-16 lg:py-20">
+      <section className="relative overflow-hidden bg-white px-5 py-14 base:px-8 base:py-16 lg:py-20">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 w-1/2 opacity-50"
@@ -68,7 +68,7 @@ export function ClubIntroductionSection({
           <div>
             <h2
               style={headingStyle}
-              className={`max-w-xl bg-cover bg-center text-4xl leading-[1.05] font-black tracking-tight uppercase sm:text-5xl xl:text-7xl ${
+              className={`max-w-xl bg-cover bg-center text-4xl leading-[1.05] font-black tracking-tight uppercase base:text-5xl xl:text-7xl ${
                 introductionImageSrc
                   ? 'bg-clip-text text-transparent'
                   : 'text-slate-900'
@@ -79,7 +79,7 @@ export function ClubIntroductionSection({
 
             <div className="mt-10 space-y-7 text-slate-700">
               <div>
-                <h3 className="text-sm font-extrabold text-slate-800 uppercase">
+                <h3 className="text-base font-extrabold text-slate-800 uppercase">
                   {addressLabel}
                 </h3>
 
@@ -90,13 +90,13 @@ export function ClubIntroductionSection({
                     strokeWidth={2.5}
                   />
 
-                  <p className="text-base leading-7">{address}</p>
+                  <p className="text-base font-body leading-7">{address}</p>
                 </div>
               </div>
 
               {openingHours ? (
                 <div>
-                  <h3 className="text-sm font-extrabold text-slate-800 uppercase">
+                  <h3 className="text-base font-extrabold text-slate-800 uppercase">
                     {openingHoursLabel}
                   </h3>
 
@@ -116,7 +116,7 @@ export function ClubIntroductionSection({
 
               {club.phoneNumbers.length > 0 ? (
                 <div>
-                  <h3 className="text-sm font-extrabold text-slate-800 uppercase">
+                  <h3 className="text-base font-extrabold text-slate-800 uppercase">
                     {phoneLabel}
                   </h3>
 
@@ -148,14 +148,14 @@ export function ClubIntroductionSection({
             <div className="mt-8 space-y-2">
               <Link
                 href="/schedule"
-                className="flex min-h-13 w-full items-center justify-center bg-red-700 px-6 py-3 text-center text-sm font-extrabold text-white uppercase transition hover:bg-red-800"
+                className="flex min-h-13 w-full items-center justify-center bg-red-700 px-6 py-3 text-center text-base font-bold font-body text-white uppercase transition hover:bg-red-800"
               >
                 {scheduleButtonLabel}
               </Link>
 
               <Link
                 href="/memberships"
-                className="flex min-h-13 w-full items-center justify-center bg-slate-700 px-6 py-3 text-center text-sm font-extrabold text-white uppercase transition hover:bg-slate-800"
+                className="flex min-h-13 w-full items-center justify-center bg-slate-700 px-6 py-3 text-center text-base font-bold font-body text-white uppercase transition hover:bg-slate-800"
               >
                 {membershipsButtonLabel}
               </Link>

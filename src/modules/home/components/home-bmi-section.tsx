@@ -14,6 +14,7 @@ import type {
   PublicCustomerLeadResponse,
 } from '@/modules/customer-leads/types/customer-lead.types';
 import { Reveal } from '@/shared/components/motion/reveal';
+import { StaticCornerBreadcrumb } from '@/shared/components/media/corner-breadcrumb-hover';
 
 type HomeBmiSectionProps = {
   locale: Locale;
@@ -44,7 +45,7 @@ const INITIAL_VALUES: BmiFormValues = {
 };
 
 const fieldClassName =
-  'h-13 w-full border border-transparent bg-slate-100 px-5 text-sm text-slate-800 outline-none transition placeholder:text-slate-500 focus:border-red-800 focus:bg-white';
+  'h-12 w-full border border-transparent bg-slate-100 px-5 font-body text-base font-normal text-[#454545] outline-none transition placeholder:font-body placeholder:font-normal placeholder:text-[#454545] focus:border-red-800 focus:bg-white';
 
 export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
   const t = useTranslations('home.bmi');
@@ -184,26 +185,25 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
   return (
     <section className="bg-white px-5 py-14 text-slate-800 sm:px-8 sm:py-16 xl:py-24">
       <Reveal direction="up" distance={36}>
-        <div className="mx-auto grid max-w-6xl items-center gap-10 xl:grid-cols-[1.05fr_0.95fr] xl:gap-16">
-          {/* Static image */}
-          <div className="relative min-h-96 sm:min-h-120 xl:min-h-152.5">
-            <div className="pointer-events-none absolute inset-8 opacity-60">
-              <div className="absolute left-[8%] top-[8%] h-1 w-44 -rotate-45 bg-slate-100" />
-              <div className="absolute left-[2%] top-[30%] h-1 w-64 -rotate-45 bg-slate-100" />
-              <div className="absolute bottom-[18%] right-[5%] h-1 w-56 -rotate-45 bg-slate-100" />
-            </div>
+        <div className="mx-auto grid max-w-[1170px] items-center gap-10 xl:grid-cols-2 xl:gap-0">
+          {/* Static model image */}
+          <div className="relative isolate mx-auto aspect-[585/645] w-full max-w-[585px] overflow-visible">
+            <StaticCornerBreadcrumb
+              className="size-72 sm:size-96 xl:size-[30rem]"
+              imageClassName="brightness-0 opacity-[0.08]"
+            />
 
             <Image
-              src="/images/bmi/bmi-model.png"
+              src="/images/bmi/bmi-text.png"
               alt={t('imageAlt')}
               fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-contain object-bottom"
+              sizes="(min-width: 1280px) 585px, (min-width: 640px) 80vw, 100vw"
+              className="z-[3] object-contain object-bottom"
             />
           </div>
 
           {/* Form / success area */}
-          <div className="min-h-142.5">
+          <div className="xl:flex xl:min-h-[645px] xl:items-center xl:px-[45px]">
             <AnimatePresence mode="wait" initial={false}>
               {result ? (
                 <motion.div
@@ -273,6 +273,7 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
               ) : (
                 <motion.form
                   key="form"
+                  className="w-full font-body"
                   initial={{
                     opacity: 0,
                   }}
@@ -289,16 +290,16 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
                   noValidate
                   onSubmit={handleSubmit}
                 >
-                  <h2 className="text-3xl font-black uppercase tracking-wide text-slate-700">
+                  <h2 className="font-sans text-3xl font-black uppercase tracking-wide text-slate-700">
                     {t('title')}
                   </h2>
 
-                  <div className="mt-7 space-y-4 text-sm leading-6 text-slate-700">
+                  <div className="mt-5 space-y-2 font-body text-base font-normal leading-6 text-[#454545]">
                     <p>{t('intro')}</p>
                     <p>{t('description')}</p>
                   </div>
 
-                  <div className="mt-8 grid gap-5 sm:grid-cols-2">
+                  <div className="mt-5 grid gap-x-5 gap-y-4 sm:grid-cols-2">
                     <div>
                       <input
                         type="number"
@@ -433,7 +434,7 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
                     </div>
                   </div>
 
-                  <div className="mt-6">
+                  <div className="mt-4">
                     <div className="flex items-start gap-3">
                       <input
                         id="bmi-consent"
@@ -447,7 +448,7 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
 
                       <label
                         htmlFor="bmi-consent"
-                        className="text-sm leading-6 text-slate-700"
+                        className="font-body text-base font-normal leading-5 text-[#454545]"
                       >
                         {t('consent.before')}{' '}
                         <Link
@@ -468,7 +469,7 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
                   </div>
 
                   {/* Optional promotion checkbox */}
-                  <div className="mt-4 flex items-start gap-3">
+                  <div className="mt-3 flex items-start gap-3">
                     <input
                       id="bmi-promotion-consent"
                       type="checkbox"
@@ -484,7 +485,7 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
 
                     <label
                       htmlFor="bmi-promotion-consent"
-                      className="text-sm leading-6 text-slate-700"
+                      className="font-body text-base font-normal leading-5 text-[#454545]"
                     >
                       {t('promotionConsent')}
                     </label>
@@ -502,7 +503,7 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="mt-7 inline-flex h-12 min-w-40 items-center justify-center gap-2 bg-red-800 px-8 text-sm font-black uppercase tracking-wide text-white transition hover:bg-red-900 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="mt-4 inline-flex h-15 min-w-40 items-center justify-center gap-2 bg-red-800 px-8 font-body text-sm font-bold uppercase tracking-wide text-white transition hover:bg-red-900 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isSubmitting ? (
                       <>

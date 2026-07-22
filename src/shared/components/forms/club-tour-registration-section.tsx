@@ -138,7 +138,7 @@ export function ClubTourRegistrationSection({
 
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-20 bg-black/60"
+          className="absolute inset-0 -z-20 bg-black/40"
         />
 
         <div
@@ -151,7 +151,7 @@ export function ClubTourRegistrationSection({
         />
 
         <div className="mx-auto max-w-3xl">
-          <h2 className="text-center text-2xl font-black uppercase tracking-wide sm:text-3xl lg:text-4xl">
+          <h2 className="text-center text-2xl font-bold uppercase tracking-wide sm:text-3xl lg:text-3xl">
             {title}
           </h2>
 
@@ -172,7 +172,7 @@ export function ClubTourRegistrationSection({
                 autoComplete="name"
                 maxLength={150}
                 required
-                className="h-13 w-full border border-white/25 bg-white px-6 text-base text-slate-800 outline-none placeholder:text-slate-600 focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
+                className="h-13 font-body w-full border border-white/25 bg-white px-6 text-base text-slate-800 outline-none placeholder:text-slate-600 focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
               />
 
               <label className="sr-only" htmlFor="tour-phone">
@@ -190,7 +190,7 @@ export function ClubTourRegistrationSection({
                 autoComplete="tel"
                 maxLength={30}
                 required
-                className="h-13 w-full border border-white/25 bg-white px-6 text-base text-slate-800 outline-none placeholder:text-slate-600 focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
+                className="h-13 font-body w-full border border-white/25 bg-white px-6 text-base text-slate-800 outline-none placeholder:text-slate-600 focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
               />
             </div>
 
@@ -206,7 +206,7 @@ export function ClubTourRegistrationSection({
                   updateField('preferredClubId', event.target.value)
                 }
                 required
-                className="h-13 w-full appearance-none border border-white/25 bg-white px-6 pr-12 text-base text-slate-800 outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
+                className="h-13 font-body w-full appearance-none border border-white/25 bg-white px-6 pr-12 text-base text-slate-800 outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
               >
                 <option value="" disabled>
                   {clubPlaceholder}
@@ -237,7 +237,7 @@ export function ClubTourRegistrationSection({
                   updateField('preferredCallTime', event.target.value)
                 }
                 required
-                className="h-13 w-full appearance-none border border-white/25 bg-white px-6 pr-12 text-base text-slate-800 outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
+                className="h-13 font-body w-full appearance-none border border-white/25 bg-white px-6 pr-12 text-base text-slate-800 outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/30"
               >
                 <option value="" disabled>
                   {callTimePlaceholder}
@@ -256,7 +256,7 @@ export function ClubTourRegistrationSection({
               />
             </div>
 
-            <div className="mt-6 space-y-5 text-sm font-medium leading-6 sm:text-base">
+            <div className="mt-6 font-body space-y-5 text-normal font-normal leading-6 sm:text-base">
               <label className="flex cursor-pointer items-start gap-3">
                 <input
                   type="checkbox"

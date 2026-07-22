@@ -44,7 +44,9 @@ export default async function ServicesPage({
     typeof query.service === 'string' ? query.service : undefined;
   const initialSelectedSlug =
     servicesResult.data.find((service) => service.slug === requestedSlug)
-      ?.slug ?? '';
+      ?.slug ??
+    servicesResult.data[0]?.slug ??
+    '';
 
   const clubTourOptions = clubs.map((club) => ({
     id: club.id,

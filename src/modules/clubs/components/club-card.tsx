@@ -36,15 +36,11 @@ export function ClubCard({ club, locale }: Readonly<ClubCardProps>) {
             locale={locale}
             fallbackAlt={imageAlt}
             sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition duration-500 group-hover:scale-120"
           />
         ) : (
           <div className="absolute inset-0 bg-linear-to-br from-slate-800 to-red-950" />
         )}
-
-        <div className="absolute inset-0 bg-red-900/0 transition duration-300 group-hover:bg-red-900/15" />
-
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-20 -translate-x-1/2 -skew-x-12 bg-white/15 opacity-0 transition duration-300 group-hover:opacity-100" />
       </div>
 
       <div className="relative min-h-44 px-6 py-6">

@@ -6,7 +6,8 @@
     "clubs": "CLB",
     "services": "Dịch vụ",
     "memberships": "Chính sách giá",
-    "posts": "Tin tức"
+    "posts": "Tin tức",
+    "citireward": "CITIREWARDS"
   },
   "language": {
     "current": "Ngôn ngữ",
@@ -27,7 +28,7 @@
     "bmi": {
       "title": "TÍNH BMI (CHỈ SỐ KHỐI CƠ THỂ)",
       "intro": "Đo chỉ số BMI tại CITIGYM để đánh giá mức độ béo, gầy hay cân nặng lý tưởng của bạn.",
-      "description": "CITIGYM hỗ trợ hội viên đo chỉ số BMI trước và trong quá trình tập luyện để theo dõi kết quả. Hãy để lại thông tin để CITIGYM có thể giúp bạn phân tích sức khỏe và đưa ra những tư vấn phù hợp với thể trạng của bạn.",
+      "description": "CITIGYM hỗ trợ hội viên đo chỉ số BMI trước và trong quá trình tập luyện để hội viên có thể theo dõi được kết quả tập luyện. BMI là chỉ số khối cơ thể (Body Mass Index), được các bác sĩ và chuyên gia sức khỏe dùng để xác định một người có bị béo phì, thừa cân hay quá gầy. Hãy để lại thông tin để CITIGYM có thể giúp bạn phân tích sức khỏe và đưa ra những tư vấn phù hợp với thể trạng của bạn.",
       "imageAlt": "Người mẫu thể thao minh họa cho biểu mẫu BMI",
       "fields": {
         "height": "Chiều cao / cm",
@@ -75,7 +76,7 @@
         "redirect": "Tự động trở về trang chủ sau {seconds} giây.",
         "backHome": "VỀ TRANG CHỦ"
       },
-      "promotionConsent": "Tôi đồng ý nhận thông tin khuyến mãi, ưu đãi và cập nhật từ CITIGYM."
+      "promotionConsent": "Tôi đồng ý nhận thông báo về các ưu đãi mới, tài liệu tập luyện miễn phí qua Email/SMS/ZNS."
     }
   },
   "services": {
@@ -86,7 +87,7 @@
     "selector": {
       "eyebrow": "CITIGYM",
       "title": "Các dịch vụ của chúng tôi",
-      "description": "Khám phá các trải nghiệm tập luyện dành cho nhiều mục tiêu khác nhau, sau đó chọn dịch vụ để xem các lớp phù hợp bên dưới.",
+      "description": "Chương trình luyện tập yoga, gym, group X được thiết kế khoa học và phù hợp từ chuyên gia sẽ giúp bạn đạt được mục tiêu sức khỏe và hình thể.",
       "all": "Tất cả",
       "allImageAlt": "Tổng quan các dịch vụ tập luyện tại CITIGYM",
       "ariaLabel": "Các dịch vụ hiện có tại CITIGYM",

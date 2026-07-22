@@ -1,5 +1,12 @@
-import { Clock3, MapPin, Phone } from 'lucide-react';
-import { FaFacebookF, FaInstagram, FaTiktok, FaYoutube } from 'react-icons/fa6';
+import {
+  RiFacebookBoxFill,
+  RiInstagramFill,
+  RiMapPinLine,
+  RiPhoneLine,
+  RiTimeLine,
+  RiTiktokFill,
+  RiYoutubeFill,
+} from 'react-icons/ri';
 import { getTranslations } from 'next-intl/server';
 import Image from 'next/image';
 
@@ -68,22 +75,22 @@ const socialLinks = [
   {
     key: 'social.facebook_url',
     label: 'Facebook',
-    Icon: FaFacebookF,
+    Icon: RiFacebookBoxFill,
   },
   {
     key: 'social.instagram_url',
     label: 'Instagram',
-    Icon: FaInstagram,
+    Icon: RiInstagramFill,
   },
   {
     key: 'social.youtube_url',
     label: 'YouTube',
-    Icon: FaYoutube,
+    Icon: RiYoutubeFill,
   },
   {
     key: 'social.tiktok_url',
     label: 'TikTok',
-    Icon: FaTiktok,
+    Icon: RiTiktokFill,
   },
 ] as const;
 
@@ -101,13 +108,9 @@ function FooterNavigationLink({
   return (
     <Link
       href={href}
-      className="group inline-flex text-sm leading-6 text-white/90 transition hover:text-white"
+      className="inline-flex font-body text-base font-normal leading-6 text-white/80 no-underline transition-colors hover:text-white hover:no-underline"
     >
-      <span className="relative">
-        {children}
-
-        <span className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 bg-white transition-transform duration-300 group-hover:scale-x-100" />
-      </span>
+      {children}
     </Link>
   );
 }
@@ -118,44 +121,48 @@ export async function SiteFooter({ locale }: Readonly<SiteFooterProps>) {
     namespace: 'footer',
   });
 
-  const socialSettings = await getPublicSiteSettings('social').catch(() => []);
+  const [socialSettings, footerSettings] = await Promise.all([
+    getPublicSiteSettings('social').catch(() => []),
+    getPublicSiteSettings('footer').catch(() => []),
+  ]);
 
-  const settingMap = buildSettingMap(socialSettings);
+  const settingMap = buildSettingMap([...socialSettings, ...footerSettings]);
+
+  const certificationHref = settingMap.get('footer.certification_url');
   const currentYear = new Date().getFullYear();
 
   return (
     <Reveal direction="up" distance={32} once>
-      <footer className="text-white">
-        <div className="bg-[#bd0000] px-6 py-14 md:px-8 lg:py-16">
-          <div className="mx-auto grid max-w-6xl gap-14 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_0.8fr] lg:gap-20">
+      <footer className="font-body text-white">
+        <div className="bg-[#a50000] px-6 pb-10 pt-12 md:px-8">
+          <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_0.8fr] lg:gap-12">
             {/* Contact information */}
             <section>
-              <h2 className="text-2xl font-black uppercase tracking-wide">
+              <h2 className="font-sans text-2xl font-bold uppercase leading-tight">
                 {t('brand')}
               </h2>
 
-              <div className="mt-8 space-y-5 text-sm leading-6 text-white/90">
-                <div className="flex items-start gap-3">
-                  <Phone className="mt-1 size-4 shrink-0" aria-hidden="true" />
-
+              <div className="mt-6 space-y-3 font-body text-base font-normal leading-6 text-white/80">
+                <div className="flex items-center gap-3">
+                  <RiPhoneLine className="size-4 shrink-0" aria-hidden="true" />
                   <span>{t('contact.phone')}</span>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <MapPin className="mt-1 size-4 shrink-0" aria-hidden="true" />
-
+                <div className="flex items-center gap-3">
+                  <RiMapPinLine
+                    className="size-4 shrink-0"
+                    aria-hidden="true"
+                  />
                   <span>{t('contact.address')}</span>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Clock3 className="mt-1 size-4 shrink-0" aria-hidden="true" />
-
+                <div className="flex items-center gap-3">
+                  <RiTimeLine className="size-4 shrink-0" aria-hidden="true" />
                   <span>{t('contact.openingHours')}</span>
                 </div>
 
-                <div className="flex items-start gap-3">
-                  <Clock3 className="mt-1 size-4 shrink-0" aria-hidden="true" />
-
+                <div className="flex items-center gap-3">
+                  <RiTimeLine className="size-4 shrink-0" aria-hidden="true" />
                   <span>{t('contact.lifestyleHours')}</span>
                 </div>
               </div>
@@ -163,11 +170,11 @@ export async function SiteFooter({ locale }: Readonly<SiteFooterProps>) {
 
             {/* Navigation */}
             <section>
-              <h2 className="text-2xl font-black uppercase tracking-wide">
+              <h2 className="font-sans text-2xl font-bold uppercase leading-tight">
                 {t('menuTitle')}
               </h2>
 
-              <div className="mt-8 grid grid-cols-2 gap-x-10 gap-y-4">
+              <div className="mt-6 grid grid-cols-2 gap-x-10 gap-y-4">
                 <div className="flex flex-col items-start gap-4">
                   {primaryLinks.map((item) => (
                     <FooterNavigationLink key={item.href} href={item.href}>
@@ -188,11 +195,11 @@ export async function SiteFooter({ locale }: Readonly<SiteFooterProps>) {
 
             {/* Social and certification */}
             <section>
-              <h2 className="text-2xl font-black uppercase tracking-wide">
+              <h2 className="font-sans text-2xl font-bold uppercase leading-tight">
                 {t('socialTitle')}
               </h2>
 
-              <div className="mt-8 flex min-h-11 items-center gap-3">
+              <div className="mt-6 flex items-center gap-4">
                 {socialLinks.map(({ key, label, Icon }) => {
                   const href = settingMap.get(key);
 
@@ -207,29 +214,47 @@ export async function SiteFooter({ locale }: Readonly<SiteFooterProps>) {
                       target="_blank"
                       rel="noreferrer"
                       aria-label={label}
-                      className="flex size-10 items-center justify-center rounded-sm bg-white text-[#bd0000] transition hover:-translate-y-1 hover:bg-white/90"
+                      className="inline-flex items-center justify-center text-white/90 transition hover:-translate-y-0.5 hover:text-white"
                     >
-                      <Icon className="size-5" aria-hidden="true" />
+                      <Icon className="size-6" aria-hidden="true" />
                     </a>
                   );
                 })}
               </div>
 
-              <div className="mt-8">
-                <Image
-                  src="/images/footer/certification.png"
-                  alt={t('certificationAlt')}
-                  width={250}
-                  height={100}
-                  className="h-auto max-h-24 w-auto max-w-full object-contain object-left"
-                />
+              <div className="mt-6">
+                {certificationHref ? (
+                  <a
+                    href={certificationHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={t('certificationAlt')}
+                    className="inline-block no-underline transition-opacity hover:opacity-90 hover:no-underline"
+                  >
+                    <Image
+                      src="/images/footer/certification.png"
+                      alt={t('certificationAlt')}
+                      width={250}
+                      height={100}
+                      className="h-auto max-h-24 w-auto max-w-full object-contain object-left"
+                    />
+                  </a>
+                ) : (
+                  <Image
+                    src="/images/footer/certification.png"
+                    alt={t('certificationAlt')}
+                    width={250}
+                    height={100}
+                    className="h-auto max-h-24 w-auto max-w-full object-contain object-left"
+                  />
+                )}
               </div>
             </section>
           </div>
         </div>
 
-        <div className="bg-[#870000] px-6 py-6 md:px-8">
-          <div className="mx-auto max-w-6xl text-sm font-medium text-white/90">
+        <div className="bg-[#720000] px-6 py-6 md:px-8">
+          <div className="mx-auto max-w-6xl font-body text-base font-normal leading-6 text-white/80">
             {t('copyright', {
               year: currentYear,
             })}

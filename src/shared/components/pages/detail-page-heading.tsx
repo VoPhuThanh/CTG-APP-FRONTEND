@@ -20,7 +20,7 @@ export function DetailPageHeading({
   return (
     <section className="bg-white px-5 py-7 sm:px-8 sm:py-8">
       <div className="mx-auto max-w-6xl">
-        <h1 className="py-1 text-xl leading-snug font-extrabold break-words text-slate-800 uppercase sm:text-2xl">
+        <h1 className="py-1 text-xl leading-snug font-bold font-body break-words text-slate-800 uppercase sm:text-2xl">
           {title}
         </h1>
 

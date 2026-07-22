@@ -91,7 +91,7 @@ export function MainPageBanner(props: Readonly<MainPageBannerProps>) {
       <section
         className={
           size === 'detail'
-            ? 'relative isolate h-[clamp(13rem,36vw,34rem)] overflow-hidden'
+            ? 'relative isolate h-64 overflow-hidden sm:h-[37.48vw] sm:max-h-[900px]'
             : 'relative isolate h-[clamp(22rem,38vw,37.5rem)] overflow-hidden'
         }
       >
@@ -127,7 +127,7 @@ export function MainPageBanner(props: Readonly<MainPageBannerProps>) {
           />
         )}
 
-        <div aria-hidden="true" className="absolute inset-0 bg-black/15" />
+        <div aria-hidden="true" className="absolute inset-0 bg-black/5" />
 
         {title ? (
           <div className="relative mx-auto flex h-full max-w-6xl items-end px-5 pb-16 sm:px-8 sm:pb-20 lg:px-0 lg:pb-24">

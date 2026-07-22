@@ -6,6 +6,7 @@ import type { PublicPost } from '@/modules/posts/types/post.types';
 import { CarouselArrows } from '@/shared/components/carousel/carousel-arrows';
 import { CarouselDots } from '@/shared/components/carousel/carousel-dots';
 import { LoopingCardCarousel } from '@/shared/components/carousel/looping-card-carousel';
+import { StaticCornerBreadcrumb } from '@/shared/components/media/corner-breadcrumb-hover';
 import { PublicMediaImage } from '@/shared/components/media/public-media-image';
 import { useCarousel } from '@/shared/hooks/use-carousel';
 import {
@@ -61,37 +62,39 @@ function PostCard({
   const href = getPostHref(post);
   const imageSource = getPublicMediaSource(post.coverImageAsset);
 
+  const preventNavigationWhileDragging = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+  ) => {
+    if (isDragging) {
+      event.preventDefault();
+    }
+  };
+
   return (
-    <article className="h-full bg-white">
+    <article className="flex h-full w-full flex-col bg-white">
       <Link
         href={href}
         aria-label={title}
-        onClick={(event) => {
-          if (isDragging) {
-            event.preventDefault();
-          }
-        }}
-        className="group relative block aspect-16/9 overflow-hidden bg-slate-200"
+        onClick={preventNavigationWhileDragging}
+        className="group relative mx-4 mt-1 block aspect-[4/3] overflow-hidden bg-slate-200"
       >
         {imageSource ? (
           <PublicMediaImage
             asset={post.coverImageAsset}
             locale={locale}
             fallbackAlt={title}
-            sizes="(min-width: 1280px) 300px, (min-width: 640px) 50vw, 100vw"
-            className="absolute inset-0 size-full object-cover transition duration-500 group-hover:scale-105"
+            sizes="(min-width: 1280px) 330px, (min-width: 640px) 50vw, 100vw"
+            className="absolute inset-0 size-full object-cover"
           />
         ) : (
           <div className="absolute inset-0 bg-linear-to-br from-slate-800 to-red-950" />
         )}
 
-        <div className="absolute inset-0 bg-red-900/0 transition duration-300 group-hover:bg-red-900/20" />
-
-        <div className="pointer-events-none absolute inset-y-0 left-1/2 w-16 -translate-x-1/2 -skew-x-12 bg-white/15 opacity-0 transition duration-300 group-hover:opacity-100" />
+        <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-[#a50000]/20" />
       </Link>
 
-      <div className="px-4 py-4 text-left sm:px-5">
-        <p className="text-sm leading-6 text-slate-700">
+      <div className="flex flex-1 px-5 py-5 text-left">
+        <p className="text-base font-normal leading-6 text-[#454545]">
           {readableDescription.text}
 
           {readableDescription.isLong && (
@@ -99,12 +102,8 @@ function PostCard({
               {' '}
               <Link
                 href={href}
-                onClick={(event) => {
-                  if (isDragging) {
-                    event.preventDefault();
-                  }
-                }}
-                className="font-semibold text-red-700 transition hover:text-red-900"
+                onClick={preventNavigationWhileDragging}
+                className="font-normal hover:underline text-[#a50000] transition-colors hover:text-red-900"
               >
                 {readMoreLabel}
               </Link>
@@ -134,7 +133,7 @@ export function HomePostsSection({
   }
 
   return (
-    <section className="relative overflow-hidden px-5 py-12 text-white sm:px-8 sm:py-14 xl:py-16">
+    <section className="relative min-h-[680px] overflow-hidden px-5 py-20 text-white sm:min-h-[720px] sm:px-8 sm:py-24 xl:min-h-[780px] xl:py-28">
       <div
         className="pointer-events-none absolute -inset-4 scale-105 bg-cover bg-center bg-no-repeat"
         style={{
@@ -144,18 +143,23 @@ export function HomePostsSection({
 
       <div className="pointer-events-none absolute inset-0 bg-red-700/75" />
 
-      <div className="relative mx-auto max-w-6xl">
+      <StaticCornerBreadcrumb
+        className="size-[34rem] md:size-[46rem] xl:size-[58rem]"
+        imageClassName="opacity-20"
+      />
+
+      <div className="relative z-[3] mx-auto max-w-6xl">
         <div className="mx-auto max-w-3xl text-center">
-          <h2 className="text-2xl font-black uppercase tracking-wide sm:text-3xl">
+          <h2 className="text-3xl font-bold uppercase leading-[1.2] sm:text-[34px]">
             {title}
           </h2>
 
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 text-white/90 sm:text-base">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-6 text-white/90">
             {subtitle}
           </p>
         </div>
 
-        <div className="relative mx-auto mt-8 max-w-6xl bg-white px-3 py-4 text-slate-800 shadow-xl sm:px-4 sm:py-5">
+        <div className="relative mx-auto mt-10 max-w-6xl bg-white py-4 text-slate-800 shadow-xl sm:py-5">
           <LoopingCardCarousel
             items={posts}
             activeIndex={activeIndex}
@@ -182,7 +186,13 @@ export function HomePostsSection({
             <CarouselArrows
               onPrevious={goToPrevious}
               onNext={goToNext}
-              className="[&>button]:size-11 [&>button]:bg-black/10 [&>button]:text-white [&>button:hover]:bg-black/25"
+              className={[
+                'z-20',
+                '[&>button]:size-11',
+                '[&>button]:bg-black/10',
+                '[&>button]:text-white',
+                '[&>button:hover]:bg-black/25',
+              ].join(' ')}
             />
           )}
         </div>
