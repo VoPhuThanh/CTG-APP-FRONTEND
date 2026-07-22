@@ -88,9 +88,7 @@ export function ServiceVariantCard({
                 className="size-4 shrink-0 text-[#454545]"
               />
 
-              <span>
-                {metadataLabels.duration(variant.durationMinutes)}
-              </span>
+              <span>{metadataLabels.duration(variant.durationMinutes)}</span>
             </div>
           ) : null}
 

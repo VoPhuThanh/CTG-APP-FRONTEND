@@ -9,6 +9,7 @@ import type {
 } from '@/modules/memberships/types/membership.types';
 import { getMembershipPricing } from '@/modules/memberships/utils/membership-price';
 import { Reveal } from '@/shared/components/motion/reveal';
+import { StaticCornerBreadcrumb } from '@/shared/components/media/corner-breadcrumb-hover';
 
 type MembershipConfiguratorLabels = {
   levelSelector: string;
@@ -46,13 +47,12 @@ function PriceFact({
   featured = false,
 }: Readonly<PriceFactProps>) {
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_minmax(7rem,auto)] items-baseline gap-4 py-1.5">
-      <dt className="text-[0.68rem] leading-4 font-medium text-slate-500 sm:text-xs">
-        {label}
-      </dt>
+    <div className="grid grid-cols-[minmax(0,1fr)_minmax(9rem,auto)] items-baseline gap-6 py-2 font-body text-base leading-6">
+      <dt className="font-normal text-[#454545]">{label}</dt>
+
       <dd
-        className={`text-right text-xs leading-5 font-extrabold break-words sm:text-sm ${
-          featured ? 'text-red-700' : 'text-slate-800'
+        className={`text-right font-bold break-words ${
+          featured ? 'text-red-700' : 'text-[#454545]'
         }`}
       >
         {value}
@@ -82,7 +82,8 @@ export function MembershipConfigurator({
         />
 
         <div className="mx-auto max-w-7xl">
-          <div className="relative grid items-start gap-x-10 gap-y-9 lg:grid-cols-[22rem_minmax(21rem,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+          <div className="relative grid items-start gap-x-10 gap-y-10 lg:grid-cols-[22rem_minmax(21rem,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+            {/* Membership-level selector */}
             <div className="relative z-10 lg:col-span-2 lg:col-start-1 lg:row-start-1">
               <MembershipLevelSelector
                 levels={levels}
@@ -93,17 +94,24 @@ export function MembershipConfigurator({
               />
             </div>
 
-            <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] lg:relative lg:inset-auto lg:z-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:h-[27rem] lg:opacity-100">
+            {/* Membership model and static breadcrumb */}
+            <div className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] lg:relative lg:inset-auto lg:z-0 lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:h-[31rem] lg:overflow-visible lg:opacity-100">
+              <StaticCornerBreadcrumb
+                className="size-80 sm:size-96 lg:size-[34rem]"
+                imageClassName="brightness-0 opacity-[0.07]"
+              />
+
               <Image
                 src="/images/membership-model.png"
                 alt=""
                 fill
                 sizes="(max-width: 1023px) 100vw, 34vw"
-                className="object-contain object-center lg:object-right"
+                className="z-[3] object-contain object-center lg:object-right"
               />
             </div>
 
-            <div className="relative z-10 lg:col-start-1 lg:row-start-2">
+            {/* Duration selector */}
+            <div className="relative z-10 mx-auto w-full max-w-[332.5px] px-[15px] lg:col-start-1 lg:row-start-2">
               <h2 className="sr-only">{selectedLevelName}</h2>
 
               {selectedLevel.plans.length > 0 ? (
@@ -116,35 +124,39 @@ export function MembershipConfigurator({
                   onSelect={onSelectPlan}
                 />
               ) : (
-                <div className="border-y border-dashed border-slate-300 bg-white/85 px-4 py-8 text-center text-sm font-semibold text-slate-600">
+                <div className="border-y border-dashed border-slate-300 bg-white/85 px-4 py-8 text-center font-body text-base text-slate-600">
                   {labels.pricingUnavailable}
                 </div>
               )}
             </div>
 
-            <div className="relative z-10 lg:col-start-2 lg:row-start-2">
+            {/* Selected pricing information */}
+            <div className="relative z-10 lg:col-start-2 lg:row-start-2 lg:self-center">
               {selectedPlan && pricing ? (
-                <dl className="border-l-2 border-red-700 bg-white/88 py-1 pl-5 backdrop-blur-[1px] sm:pl-7">
+                <dl className="border-l-2 border-red-700 bg-white/88 py-2 pl-8 backdrop-blur-[1px] sm:pl-10">
                   <PriceFact
                     label={labels.duration}
                     value={labels.durationValue(selectedPlan.durationMonths)}
                   />
+
                   <PriceFact
                     label={labels.totalPrice}
                     value={pricing.total}
                     featured
                   />
+
                   <PriceFact
                     label={labels.monthlyEstimate}
                     value={pricing.monthly}
                   />
+
                   <PriceFact
                     label={labels.dailyEstimate}
                     value={pricing.daily}
                   />
                 </dl>
               ) : selectedPlan ? (
-                <div className="border-l-2 border-red-700 bg-white/90 px-5 py-6 text-sm font-semibold text-red-900">
+                <div className="border-l-2 border-red-700 bg-white/90 px-6 py-6 font-body text-base text-red-900">
                   {labels.pricingUnavailable}
                 </div>
               ) : null}
