@@ -64,11 +64,13 @@ const nextConfig: NextConfig = {
     ];
   },
 
-  images: {
-    remotePatterns: [
-      new URL(`${mediaPublicBaseUrl.origin}${mediaPublicBasePath}/images/**`),
-    ],
-    dangerouslyAllowLocalIP: process.env.MEDIA_ALLOW_LOCAL_IP === 'true',
-  },
+images: {
+  unoptimized: true,
+  remotePatterns: [
+    new URL(`${mediaPublicBaseUrl.origin}${mediaPublicBasePath}/images/**`),
+  ],
+  dangerouslyAllowLocalIP:
+    process.env.MEDIA_ALLOW_LOCAL_IP === 'true',
+},
 };
 export default withNextIntl(nextConfig);
