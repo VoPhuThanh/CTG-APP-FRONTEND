@@ -290,7 +290,7 @@ export function HomeBmiSection({ locale }: Readonly<HomeBmiSectionProps>) {
                   noValidate
                   onSubmit={handleSubmit}
                 >
-                  <h2 className="font-sans text-3xl font-black uppercase tracking-wide text-slate-700">
+                  <h2 className="text-3xl font-black uppercase tracking-wide text-slate-700">
                     {t('title')}
                   </h2>
 
