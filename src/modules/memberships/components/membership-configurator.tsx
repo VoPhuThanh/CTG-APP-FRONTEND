@@ -75,14 +75,14 @@ export function MembershipConfigurator({
 
   return (
     <Reveal direction="up" distance={20} once>
-      <section className="relative isolate overflow-hidden bg-white px-4 py-8 sm:px-8 sm:py-10 lg:py-14">
+      <section className="relative isolate overflow-hidden bg-white px-4 py-2 sm:px-8 sm:py-4 lg:py-6">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 -z-20 w-3/5 opacity-60 [background:linear-gradient(135deg,transparent_0_35%,rgb(248_250_252)_35%_42%,transparent_42%_55%,rgb(248_250_252)_55%_62%,transparent_62%)]"
         />
 
         <div className="mx-auto max-w-7xl">
-          <div className="relative grid items-start gap-x-10 gap-y-10 lg:grid-cols-[22rem_minmax(21rem,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
+          <div className="relative grid items-start gap-x-6 gap-y-5 lg:grid-cols-[22rem_minmax(21rem,24rem)_minmax(0,1fr)] lg:grid-rows-[auto_1fr]">
             {/* Membership-level selector */}
             <div className="relative z-10 lg:col-span-2 lg:col-start-1 lg:row-start-1">
               <MembershipLevelSelector

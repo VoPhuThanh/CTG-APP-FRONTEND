@@ -1,4 +1,3 @@
-import { Check } from 'lucide-react';
 
 import type { Locale } from '@/i18n/routing';
 import type {
@@ -10,6 +9,7 @@ import {
   getLocalizedMembershipName,
 } from '@/modules/memberships/utils/membership-localization';
 import { membershipIncludesBenefit } from '@/modules/memberships/utils/membership-comparison';
+import { RiCheckboxCircleFill } from 'react-icons/ri';
 
 type MembershipBenefitsTableProps = {
   levels: PublicMembershipLevel[];
@@ -80,10 +80,10 @@ export function MembershipBenefitsTable({
                 key={benefit.id}
                 className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-slate-100'}
               >
-                <th
-                  scope="row"
-                  className="border-r border-b border-slate-200 px-2 py-3 align-top text-[0.56rem] leading-[0.86rem] font-medium break-words text-slate-700 sm:px-4 sm:py-4 sm:text-xs sm:leading-5 lg:px-5 lg:text-sm lg:leading-5"
-                >
+  <th
+  scope="row"
+  className="border-r border-b border-slate-200 px-5 py-4 align-top font-body text-base font-normal leading-6 text-[#454545]"
+>
                   <span>{name}</span>
                   {showDescription ? (
                     <span className="mt-1 block whitespace-pre-line text-[0.5rem] leading-[0.78rem] font-normal text-slate-500 sm:text-[0.68rem] sm:leading-4 lg:text-xs">
@@ -101,12 +101,12 @@ export function MembershipBenefitsTable({
                       className="border-r border-b border-slate-200 p-1 text-center align-middle sm:px-2 sm:py-3"
                     >
                       {included ? (
-                        <span className="inline-flex items-center justify-center text-emerald-600">
-                          <Check
+                        <span className="inline-flex items-center justify-center">
+                          <RiCheckboxCircleFill
                             aria-hidden="true"
-                            className="size-3 sm:size-4 lg:size-5"
-                            strokeWidth={3}
+                            className="text-[20px] text-[#28a745]"
                           />
+
                           <span className="sr-only">{includedLabel}</span>
                         </span>
                       ) : (
