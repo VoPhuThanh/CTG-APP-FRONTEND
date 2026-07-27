@@ -22,7 +22,7 @@ export function MembershipLevelSelector({
     <div
       role="group"
       aria-label={ariaLabel}
-      className="grid grid-cols-2 items-stretch gap-x-2 gap-y-2 sm:grid-cols-3 lg:grid-cols-5 lg:gap-x-3"
+      className="grid grid-cols-2 items-stretch gap-x-2 gap-y-2 sm:grid-cols-3 lg:grid-flow-col lg:auto-cols-fr lg:grid-cols-none lg:gap-x-3"
     >
       {levels.map((level, index) => {
         const isSelected = level.id === selectedLevelId;

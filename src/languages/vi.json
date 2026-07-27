@@ -338,6 +338,52 @@
     "details": "Đội ngũ CITIGYM sẽ phản hồi các yêu cầu tư vấn, dịch vụ và hỗ trợ hội viên trong thời gian sớm nhất.",
     "backHome": "VỀ TRANG CHỦ"
   },
+  "contact": {
+    "seo": {
+      "title": "Liên hệ | CITIGYM",
+      "description": "Liên hệ CITIGYM để được tư vấn về dịch vụ, hội viên và các chương trình tập luyện."
+    },
+    "banner": {
+      "title": "LIÊN HỆ",
+      "imageAlt": "Không gian câu lạc bộ CITIGYM"
+    },
+    "sectionTitle": "LIÊN HỆ CHÚNG TÔI",
+    "mapTitle": "Bản đồ vị trí CITIGYM",
+    "labels": {
+      "address": "Địa chỉ",
+      "hotline": "Hotline",
+      "email": "Email"
+    },
+    "form": {
+      "fullName": "Họ và tên",
+      "phone": "Điện thoại",
+      "email": "Email",
+      "message": "Nội dung",
+      "privacyConsentBefore": "Tôi đã đọc, đồng ý với",
+      "privacyPolicyLabel": "Chính sách bảo mật",
+      "privacyConsentAfter": "và đồng ý chia sẻ thông tin này để CITIGYM liên hệ hỗ trợ.",
+      "promotionConsent": "Tôi đồng ý nhận thông tin về ưu đãi mới và tài liệu tập luyện miễn phí qua Email/SMS/ZNS.",
+      "submit": "GỬI",
+      "submitting": "ĐANG GỬI...",
+      "success": "Thông tin đã được gửi thành công. CITIGYM sẽ sớm liên hệ với bạn.",
+      "error": "Không thể gửi thông tin. Vui lòng thử lại."
+    },
+    "validation": {
+      "fullNameRequired": "Vui lòng nhập họ và tên.",
+      "fullNameLength": "Họ và tên không được vượt quá 150 ký tự.",
+      "phoneRequired": "Vui lòng nhập số điện thoại.",
+      "phoneLength": "Số điện thoại không được vượt quá 30 ký tự.",
+      "emailRequired": "Vui lòng nhập email.",
+      "emailInvalid": "Vui lòng nhập địa chỉ email hợp lệ.",
+      "messageRequired": "Vui lòng nhập nội dung.",
+      "messageLength": "Nội dung không được vượt quá 5.000 ký tự.",
+      "consentRequired": "Bạn cần đồng ý với chính sách bảo mật trước khi gửi."
+    },
+    "states": {
+      "contactUnavailable": "Thông tin liên hệ hiện chưa khả dụng. Vui lòng thử lại sau.",
+      "mapUnavailable": "Bản đồ hiện chưa khả dụng."
+    }
+  },
   "membershipContractPage": {
     "title": "MẪU HỢP ĐỒNG CITIGYM",
     "intro": "Trang này cung cấp thông tin tham khảo về mẫu hợp đồng hội viên CITIGYM.",

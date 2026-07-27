@@ -138,7 +138,7 @@ export async function SiteFooter({ locale }: Readonly<SiteFooterProps>) {
           <div className="mx-auto grid max-w-6xl gap-10 md:grid-cols-2 lg:grid-cols-[1.15fr_1fr_0.8fr] lg:gap-12">
             {/* Contact information */}
             <section>
-              <h2 className="font-sans text-2xl font-bold uppercase leading-tight">
+              <h2 className=" text-2xl font-bold uppercase leading-tight">
                 {t('brand')}
               </h2>
 
@@ -170,7 +170,7 @@ export async function SiteFooter({ locale }: Readonly<SiteFooterProps>) {
 
             {/* Navigation */}
             <section>
-              <h2 className="font-sans text-2xl font-bold uppercase leading-tight">
+              <h2 className="text-2xl font-bold uppercase leading-tight">
                 {t('menuTitle')}
               </h2>
 
@@ -195,7 +195,7 @@ export async function SiteFooter({ locale }: Readonly<SiteFooterProps>) {
 
             {/* Social and certification */}
             <section>
-              <h2 className="font-sans text-2xl font-bold uppercase leading-tight">
+              <h2 className=" text-2xl font-bold uppercase leading-tight">
                 {t('socialTitle')}
               </h2>
 
