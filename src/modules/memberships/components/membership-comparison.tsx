@@ -38,7 +38,7 @@ export function MembershipComparison({
         className="relative isolate overflow-hidden px-2 py-9 sm:px-8 sm:py-12 lg:py-16"
       >
         <Image
-          src="/images/gym-stock-2.jpg"
+          src="/images/benefit.jpg"
           alt=""
           fill
           sizes="100vw"
