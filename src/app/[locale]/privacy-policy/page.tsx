@@ -281,7 +281,7 @@ function renderPolicyContent(text: string) {
       content.push(
         <h1
           key="policy-title"
-          className="text-center text-3xl leading-tight font-extrabold tracking-tight text-slate-950 uppercase sm:text-4xl lg:text-5xl"
+          className="text-left font-body text-3xl leading-tight font-extrabold tracking-tight text-slate-950 uppercase sm:text-4xl lg:text-5xl"
         >
           {line}
         </h1>,
@@ -323,7 +323,7 @@ function renderPolicyContent(text: string) {
       content.push(
         <h2
           key={`section-${index}`}
-          className="mt-10 text-left text-2xl leading-snug font-extrabold text-slate-950 first:mt-0 sm:mt-12 sm:text-3xl"
+          className="mt-10 text-left text-2xl leading-snug font-semibold text-slate-950 first:mt-0 sm:mt-12 sm:text-3xl"
         >
           {line}
         </h2>,

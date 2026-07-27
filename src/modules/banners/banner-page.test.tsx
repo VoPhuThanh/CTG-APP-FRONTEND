@@ -42,6 +42,7 @@ test('maps public pages to the canonical backend placements', () => {
     services: 'service',
     memberships: 'membership',
     news: 'news',
+    contact: 'contact',
   });
 });
 

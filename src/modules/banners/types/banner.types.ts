@@ -7,6 +7,7 @@ export const PAGE_BANNER_PLACEMENTS = {
   services: 'service',
   memberships: 'membership',
   news: 'news',
+  contact: 'contact',
 } as const;
 
 export type PageBannerPage = keyof typeof PAGE_BANNER_PLACEMENTS;

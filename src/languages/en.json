@@ -338,6 +338,52 @@
     "details": "The CITIGYM team will respond to consultation, service, and member-support requests as soon as possible.",
     "backHome": "BACK TO HOME"
   },
+  "contact": {
+    "seo": {
+      "title": "Contact | CITIGYM",
+      "description": "Contact CITIGYM for advice about services, memberships, and training programs."
+    },
+    "banner": {
+      "title": "CONTACT",
+      "imageAlt": "CITIGYM club interior"
+    },
+    "sectionTitle": "CONTACT US",
+    "mapTitle": "CITIGYM location map",
+    "labels": {
+      "address": "Address",
+      "hotline": "Hotline",
+      "email": "Email"
+    },
+    "form": {
+      "fullName": "Full name",
+      "phone": "Phone number",
+      "email": "Email",
+      "message": "Message",
+      "privacyConsentBefore": "I have read and agree to the",
+      "privacyPolicyLabel": "Privacy Policy",
+      "privacyConsentAfter": "and consent to sharing this information so CITIGYM can contact me.",
+      "promotionConsent": "I agree to receive information about new offers and free training materials through Email/SMS/ZNS.",
+      "submit": "SEND",
+      "submitting": "SENDING...",
+      "success": "Your message has been sent. CITIGYM will contact you soon.",
+      "error": "Your message could not be sent. Please try again."
+    },
+    "validation": {
+      "fullNameRequired": "Please enter your full name.",
+      "fullNameLength": "Full name must not exceed 150 characters.",
+      "phoneRequired": "Please enter your phone number.",
+      "phoneLength": "Phone number must not exceed 30 characters.",
+      "emailRequired": "Please enter your email address.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please enter a message.",
+      "messageLength": "Message must not exceed 5,000 characters.",
+      "consentRequired": "You must agree to the Privacy Policy before submitting."
+    },
+    "states": {
+      "contactUnavailable": "Contact information is currently unavailable. Please try again later.",
+      "mapUnavailable": "The map is currently unavailable."
+    }
+  },
   "membershipContractPage": {
     "title": "CITIGYM CONTRACT TEMPLATE",
     "intro": "This page provides general information about the CITIGYM membership contract template.",
