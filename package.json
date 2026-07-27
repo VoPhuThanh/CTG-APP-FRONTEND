@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test src/modules/banners/banner-page.test.tsx src/modules/posts/server/post-content.test.ts src/modules/services/utils/service-page-state.test.ts src/modules/memberships/utils/membership-page-state.test.tsx src/shared/utils/image-source.test.ts",
+    "test": "tsx --test src/modules/banners/banner-page.test.tsx src/modules/contacts/contact-page.test.tsx src/modules/posts/server/post-content.test.ts src/modules/services/utils/service-page-state.test.ts src/modules/memberships/utils/membership-page-state.test.tsx src/shared/utils/image-source.test.ts",
     "format": "prettier --write \"src/**/*.{ts,tsx,js,jsx,json,css,md}\" \"*.{js,mjs,ts,json,md}\"",
     "typecheck": "tsc --noEmit",
     "check": "npm run format && npm run lint && npm run typecheck",

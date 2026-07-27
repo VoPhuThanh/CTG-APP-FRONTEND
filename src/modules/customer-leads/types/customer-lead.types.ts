@@ -12,6 +12,8 @@ export type CustomerLeadStatus =
 export type CreatePublicCustomerLeadInput = {
   fullName?: string;
   phoneNumber: string;
+  email?: string;
+  message?: string;
   source: CustomerLeadSource;
   preferredClubId?: string;
   preferredCallTime?: string;

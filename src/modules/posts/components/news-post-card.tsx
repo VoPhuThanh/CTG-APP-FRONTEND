@@ -61,7 +61,7 @@ export function NewsPostCard({
             {title}
           </h2>
           {description && (
-            <p className="mt-3 hidden line-clamp-3 text-sm leading-6 text-slate-600 sm:block">
+            <p className="mt-3 hidden text-sm leading-6 text-slate-600 sm:line-clamp-3">
               {description}
             </p>
           )}
