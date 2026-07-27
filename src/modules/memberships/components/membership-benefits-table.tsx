@@ -1,4 +1,3 @@
-
 import type { Locale } from '@/i18n/routing';
 import type {
   PublicMembershipBenefit,
@@ -80,10 +79,10 @@ export function MembershipBenefitsTable({
                 key={benefit.id}
                 className={rowIndex % 2 === 0 ? 'bg-white' : 'bg-slate-100'}
               >
-  <th
-  scope="row"
-  className="border-r border-b border-slate-200 px-5 py-4 align-top font-body text-base font-normal leading-6 text-[#454545]"
->
+                <th
+                  scope="row"
+                  className="border-r border-b border-slate-200 px-5 py-4 align-top font-body text-base font-normal leading-6 text-[#454545]"
+                >
                   <span>{name}</span>
                   {showDescription ? (
                     <span className="mt-1 block whitespace-pre-line text-[0.5rem] leading-[0.78rem] font-normal text-slate-500 sm:text-[0.68rem] sm:leading-4 lg:text-xs">

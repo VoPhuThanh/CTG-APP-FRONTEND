@@ -1,7 +1,5 @@
-import { getTranslations } from 'next-intl/server';
-
-import type { Locale } from '@/i18n/routing';
-import { SimpleInfoPage } from '@/shared/components/pages/simple-info-page';
+import { Locale } from '@/i18n/routing';
+import Image from 'next/image';
 
 type PaymentMethodsPageProps = {
   params: Promise<{
@@ -12,18 +10,18 @@ type PaymentMethodsPageProps = {
 export default async function PaymentMethodsPage({
   params,
 }: Readonly<PaymentMethodsPageProps>) {
-  const { locale } = await params;
-
-  const t = await getTranslations({
-    locale,
-    namespace: 'paymentMethodsPage',
-  });
+  await params;
 
   return (
-    <SimpleInfoPage
-      title={t('title')}
-      paragraphs={[t('intro'), t('details')]}
-      backHomeLabel={t('backHome')}
-    />
+    <main className="flex w-full justify-center px-4 py-8">
+      <Image
+        src="/images/ctg-payment-methods.jpg"
+        alt="Payment methods"
+        width={706}
+        height={940}
+        className="h-auto max-w-full object-cover"
+        priority
+      />
+    </main>
   );
 }
