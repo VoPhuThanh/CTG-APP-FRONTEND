@@ -78,7 +78,6 @@ export function DraggableCarousel<T>({
   const wrappedItems = useMemo(() => buildWrappedItems(items), [items]);
   const visualIndex = hasLoop ? activeIndex + 1 : activeIndex;
   const visualIndexRef = useRef(visualIndex);
-  const isDraggingRef = useRef(false);
 
   useEffect(() => {
     visualIndexRef.current = visualIndex;

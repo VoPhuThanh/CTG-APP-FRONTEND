@@ -27,10 +27,6 @@ const navigationItems = [
     href: '/news',
     labelKey: 'posts',
   },
-  {
-    href: '/citireward',
-    labelKey: 'citireward',
-  },
 ] as const;
 
 function isNavigationItemActive(pathname: string, href: string): boolean {
