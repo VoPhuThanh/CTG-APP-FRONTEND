@@ -89,7 +89,12 @@ function BannerSlide({
   }
 
   return (
-    <a href={link} className="block h-full w-full" {...getTargetProps(banner)}>
+    <a
+      href={link}
+      draggable={false}
+      className="block h-full w-full"
+      {...getTargetProps(banner)}
+    >
       {content}
     </a>
   );

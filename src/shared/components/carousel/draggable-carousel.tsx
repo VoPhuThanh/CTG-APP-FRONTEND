@@ -77,6 +77,7 @@ export function DraggableCarousel<T>({
   const wrappedItems = useMemo(() => buildWrappedItems(items), [items]);
   const visualIndex = hasLoop ? activeIndex + 1 : activeIndex;
   const visualIndexRef = useRef(visualIndex);
+  const isDraggingRef = useRef(false);
 
   useEffect(() => {
     visualIndexRef.current = visualIndex;
@@ -170,8 +171,13 @@ export function DraggableCarousel<T>({
         // Keep the clone track hidden until its measured initial offset is
         // available, otherwise the prepended last slide flashes on first paint.
         style={{ x, opacity: containerWidth ? 1 : 0 }}
+        onDragStart={() => {
+          isDraggingRef.current = true;
+        }}
         onDragEnd={(_, info) => {
-          if (!containerWidth) return;
+          window.setTimeout(() => {
+            isDraggingRef.current = false;
+          }, 0);
 
           if (info.offset.x <= -SWIPE_THRESHOLD) {
             if (activeIndex === items.length - 1) {
@@ -197,6 +203,12 @@ export function DraggableCarousel<T>({
             duration: RETURN_DURATION,
             ease: SLIDE_EASE,
           });
+        }}
+        onClickCapture={(event) => {
+          if (isDraggingRef.current) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
         }}
         className={cn(
           'flex h-full cursor-grab active:cursor-grabbing',

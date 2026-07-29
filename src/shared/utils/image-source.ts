@@ -1,8 +1,4 @@
-const LOCAL_MEDIA_HOSTS = new Set([
-  'localhost',
-  '127.0.0.1',
-  '[::1]',
-]);
+const LOCAL_MEDIA_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
 
 const LOCAL_MEDIA_PORT = '9000';
 const LOCAL_MEDIA_BASE_PATH = '/ctg-media';
@@ -54,10 +50,7 @@ export function getRenderableImageSource(
       .slice(LOCAL_MEDIA_BASE_PATH.length)
       .replace(/^\/+/, '');
 
-    return [
-      `${publicMediaBaseUrl.origin}${publicBasePath}`,
-      relativeMediaPath,
-    ]
+    return [`${publicMediaBaseUrl.origin}${publicBasePath}`, relativeMediaPath]
       .filter(Boolean)
       .join('/');
   } catch {
@@ -72,10 +65,7 @@ export function isNextImageCompatibleSource(source: string): boolean {
     return false;
   }
 
-  if (
-    renderableSource.startsWith('/') &&
-    !renderableSource.startsWith('//')
-  ) {
+  if (renderableSource.startsWith('/') && !renderableSource.startsWith('//')) {
     return true;
   }
 
