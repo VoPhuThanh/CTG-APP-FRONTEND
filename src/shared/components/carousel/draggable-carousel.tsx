@@ -70,6 +70,7 @@ export function DraggableCarousel<T>({
   slideClassName,
 }: Readonly<DraggableCarouselProps<T>>) {
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const isDraggingRef = useRef(false);
   const x = useMotionValue(0);
 
   const [containerWidth, setContainerWidth] = useState(0);
@@ -178,6 +179,8 @@ export function DraggableCarousel<T>({
           window.setTimeout(() => {
             isDraggingRef.current = false;
           }, 0);
+
+          if (!containerWidth) return;
 
           if (info.offset.x <= -SWIPE_THRESHOLD) {
             if (activeIndex === items.length - 1) {

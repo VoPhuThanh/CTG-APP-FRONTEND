@@ -65,6 +65,7 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    unoptimized: true,
     remotePatterns: [
       new URL(`${mediaPublicBaseUrl.origin}${mediaPublicBasePath}/images/**`),
     ],
